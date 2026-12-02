@@ -196,7 +196,7 @@
       color: var(--muted);
     }
     .mini-action-btn {
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--input-bg);
@@ -224,7 +224,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 9px 10px;
+      padding: 10px;
       border-radius: 8px;
       background: #1e1e1e;
       border: 1px solid var(--border);
@@ -254,3 +254,2982 @@
     .alunno-check-name {
       font-size: 14px;
       font-weight: 600;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .sign-row { display: flex; gap: 10px; margin-top: 6px; }
+    .sign-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sign-btn.plus { background: var(--pos); }
+    .sign-btn.minus { background: var(--neg); }
+    .sign-btn.selected { outline: 3px solid #fff; }
+
+    .quick-btn {
+      flex: 1;
+      min-width: 130px;
+      margin-top: 5px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--warning);
+      background: transparent;
+      color: var(--warning);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quick-btn.selected {
+      background: rgba(255, 159, 10, 0.2);
+      border-width: 2px;
+    }
+    .quick-btn:active { opacity: 0.75; }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary-btn.warn { background: var(--warning); color: #121212; }
+    .primary-btn.danger-btn { background: var(--neg); color: #fff; }
+    .primary-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .sec-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sec-btn.danger-active {
+      border-color: var(--neg);
+      background: rgba(255, 69, 58, 0.18);
+      color: #ff8a84;
+    }
+    .sec-btn.pdf {
+      border-color: var(--accent);
+      background: rgba(10, 132, 255, 0.16);
+      color: #70b5ff;
+    }
+    .grid-open-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: rgba(10, 132, 255, 0.16);
+      color: #70b5ff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grid-open-btn.has-grid {
+      border-color: var(--pos);
+      background: rgba(48, 209, 88, 0.16);
+      color: #69e287;
+    }
+    .grid-chip {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(48, 209, 88, 0.16);
+      color: #69e287;
+      border: 1px solid rgba(48, 209, 88, 0.45);
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    /* Flag & Badge Supporto (DSA / 104 / BES) */
+    .flag-group {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+    }
+    .flag-group.disabled-box {
+      opacity: 0.48;
+    }
+    .flag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .flag-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: #1e1e1e;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .flag-item input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .flag-item.disabled-item {
+      cursor: not-allowed;
+    }
+    .flag-item.disabled-item input {
+      cursor: not-allowed;
+    }
+
+    .alunno-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      vertical-align: middle;
+      text-transform: uppercase;
+    }
+    .badge-dsa {
+      background: rgba(10, 132, 255, 0.18);
+      color: #70b5ff;
+      border: 1px solid rgba(10, 132, 255, 0.5);
+    }
+    .badge-104 {
+      background: rgba(255, 159, 10, 0.18);
+      color: #ffb84d;
+      border: 1px solid rgba(255, 159, 10, 0.55);
+    }
+    .badge-bes {
+      background: rgba(48, 209, 88, 0.16);
+      color: #69e287;
+      border: 1px solid rgba(48, 209, 88, 0.45);
+    }
+
+    .alunno-name-link {
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.22);
+      text-underline-offset: 3px;
+    }
+    .alunno-name-link:hover {
+      color: #70b5ff;
+      text-decoration-color: var(--accent);
+    }
+
+    .support-banner {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 159, 10, 0.1);
+      border: 1px solid rgba(255, 159, 10, 0.4);
+      font-size: 12px;
+      line-height: 1.4;
+      color: #f5f5f7;
+    }
+
+    .col-edit-btn {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(10, 132, 255, 0.6);
+      background: rgba(10, 132, 255, 0.16);
+      color: #70b5ff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .col-del-btn {
+      display: block;
+      margin: 5px auto 0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 69, 58, 0.6);
+      background: rgba(255, 69, 58, 0.15);
+      color: #ff8a84;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cell-del-btn {
+      margin-left: 6px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 69, 58, 0.55);
+      background: rgba(255, 69, 58, 0.18);
+      color: #ff9e99;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .status {
+      margin-top: 14px;
+      min-height: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pos);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .meta-grid > div {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .table-wrap {
+      margin-top: 12px;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #2b2b2e;
+      text-align: center;
+      white-space: nowrap;
+      min-width: 86px;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: var(--card);
+      z-index: 2;
+      min-width: 185px;
+      border-right: 2px solid var(--border);
+      box-shadow: 4px 0 8px rgba(0,0,0,0.45);
+    }
+    th {
+      background: #262629;
+      color: #e5e5ea;
+      font-size: 12px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+    th:first-child { background: #262629; z-index: 4; }
+
+    tr.footer-row td {
+      background: #24211a;
+      color: var(--warning);
+      font-style: italic;
+      font-weight: 700;
+    }
+    tr.footer-row td:first-child {
+      background: #24211a;
+      font-style: normal;
+    }
+
+    .cell-inp {
+      margin-top: 0 !important;
+      padding: 8px !important;
+      font-size: 13px !important;
+      min-width: 90px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .card { padding: 14px; }
+      .meta-grid { grid-template-columns: 1fr; }
+      .flag-grid { grid-template-columns: 1fr; }
+      .class-btn { padding: 11px 4px; font-size: 13px; }
+      .quick-btn { flex: 1 1 calc(50% - 8px); min-width: 120px; }
+      th, td {
+        padding: 8px 8px;
+        min-width: 72px;
+        font-size: 12px;
+      }
+      th:first-child, td:first-child {
+        min-width: 136px;
+        max-width: 168px;
+        font-size: 12px;
+      }
+      .grid-open-btn {
+        padding: 5px 7px;
+        font-size: 10.5px;
+      }
+      .cell-inp {
+        padding: 6px !important;
+        font-size: 12px !important;
+        min-width: 76px;
+      }
+      .proposta-badge {
+        padding: 3px 6px;
+        font-size: 12px;
+      }
+    }
+
+    /* Nuvola (tooltip) su Annot. periodo / note supporto / dettaglio griglia */
+    .nuvola-cell {
+      position: relative;
+      cursor: help;
+    }
+    .nuvola-box {
+      display: none;
+      position: fixed;
+      min-width: 220px;
+      max-width: 340px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #141416;
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.75);
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: left;
+      white-space: normal;
+      z-index: 90;
+      pointer-events: none;
+    }
+    .nuvola-box.visible { display: block; }
+    .nuvola-item {
+      padding: 2px 0;
+      border-bottom: 1px solid #2c2c2e;
+    }
+    .nuvola-item:last-child { border-bottom: none; }
+
+    .proposta-badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 159, 10, 0.14);
+      border: 1px solid rgba(255, 159, 10, 0.45);
+      color: var(--warning);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--input-bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .info-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* Modali */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      z-index: 50;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 700px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+    }
+    .modal-card.narrow-modal { max-width: 540px; }
+    .ind-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+    }
+    .ind-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .ind-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .pill-conoscenze {
+      background: rgba(10, 132, 255, 0.18);
+      color: #70b5ff;
+      border: 1px solid rgba(10, 132, 255, 0.45);
+    }
+    .pill-abilita {
+      background: rgba(48, 209, 88, 0.16);
+      color: #69e287;
+      border: 1px solid rgba(48, 209, 88, 0.45);
+    }
+    .pill-competenze {
+      background: rgba(255, 159, 10, 0.18);
+      color: #ffb84d;
+      border: 1px solid rgba(255, 159, 10, 0.45);
+    }
+    .ind-max {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .ind-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .ind-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .ind-desc {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #18181a;
+      border-left: 3px solid var(--accent);
+      font-size: 12px;
+      line-height: 1.4;
+      color: #e5e5ea;
+    }
+    .preview-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #24211a;
+      border: 1px solid var(--warning);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hidden { display: none; }
+
+    #print-area { display: none; }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10px;
+      }
+      .wrap, .modal-backdrop, .nuvola-box { display: none !important; }
+      #print-area {
+        display: block !important;
+        width: 100%;
+      }
+      .print-page {
+        page-break-after: always;
+        break-after: page;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .print-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 6px;
+        border-bottom: 1.5px solid #222;
+        padding-bottom: 4px;
+      }
+      .print-title { font-size: 14px; font-weight: 700; }
+      .print-meta { font-size: 10px; color: #444; }
+      table.print-tbl {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-collapse: collapse !important;
+        table-layout: fixed;
+        font-size: 9.5px;
+      }
+      table.print-tbl thead { display: table-header-group; }
+      table.print-tbl tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      table.print-tbl th, table.print-tbl td {
+        position: static !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #666 !important;
+        padding: 4px 5px !important;
+        white-space: normal !important;
+        word-break: break-word;
+        min-width: 0 !important;
+      }
+      table.print-tbl th {
+        background: #ececec !important;
+        font-weight: 700;
+      }
+      table.print-tbl tr.print-footer td {
+        background: #fff8e6 !important;
+        font-weight: 700;
+        font-style: italic;
+      }
+      .alunno-badge {
+        border: 1px solid #555 !important;
+        background: #f2f2f2 !important;
+        color: #111 !important;
+      }
+
+      .student-report {
+        color: #000000;
+        font-size: 10.5px;
+        line-height: 1.4;
+      }
+      .student-report-box {
+        border: 1px solid #777;
+        padding: 8px 10px;
+        margin-bottom: 10px;
+        background: #fafafa;
+      }
+      .student-report-box h4 {
+        margin: 0 0 4px;
+        font-size: 11px;
+        text-transform: uppercase;
+      }
+      table.report-tbl {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin-bottom: 12px;
+        font-size: 9.5px;
+      }
+      table.report-tbl th, table.report-tbl td {
+        border: 1px solid #666 !important;
+        padding: 5px 6px !important;
+        text-align: left !important;
+        white-space: normal !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+      table.report-tbl th {
+        background: #ececec !important;
+        font-weight: 700;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- SCHERMATA DI ACCESSO / BLOCCO ACCOUNT -->
+  <div id="auth-gate" class="auth-gate">
+    <h1>SchoolManager</h1>
+    <p id="auth-msg">⏳ Reindirizzamento automatico ad accesso Google con account scolastico...</p>
+    <div id="auth-error" class="auth-err hidden"></div>
+    <button id="auth-retry-btn" type="button" class="primary-btn hidden" onclick="triggerGoogleLogin(true)">Riprova accesso con Google</button>
+  </div>
+
+  <!-- APPLICAZIONE PRINCIPALE (VISIBILE SOLO DOPO LOGIN CON ACCOUNT SCOLASTICO) -->
+  <div id="app-shell" class="wrap hidden">
+    <div class="topbar-session">
+      <span>Account attivo: <strong id="session-email"></strong></span>
+      <button type="button" class="sec-btn" onclick="signOutAccount()">Esci</button>
+    </div>
+
+    <div class="nav">
+      <button id="tab-singolo" class="active" onclick="showTab('singolo')">A-Classi</button>
+      <button id="tab-verifica" onclick="showTab('verifica')">Caricamento Verifica</button>
+      <button id="tab-prospetto" onclick="showTab('prospetto')">Prospetto</button>
+      <button id="tab-classi" onclick="showTab('classi')">Gestione &amp; Anno</button>
+    </div>
+
+    <!-- 1. A-CLASSI (SELEZIONE MULTIPLA CON FLAG + PULSANTE TELEFONO) -->
+    <div id="view-singolo" class="card narrow">
+      <h2>A-Classi</h2>
+
+      <label>Classe</label>
+      <div id="s-classe-btns" class="class-btn-group">
+        <button type="button" class="class-btn" data-cl="3AM" onclick="selectClasse('singolo', '3AM')">3AM</button>
+        <button type="button" class="class-btn" data-cl="4AM" onclick="selectClasse('singolo', '4AM')">4AM</button>
+        <button type="button" class="class-btn" data-cl="5AM" onclick="selectClasse('singolo', '5AM')">5AM</button>
+      </div>
+      <input type="hidden" id="s-classe" value="">
+
+      <label>Alunni (selezionabili anche più alla volta)</label>
+      <div id="s-alunni-header" class="alunni-checklist-header hidden">
+        <span id="s-selected-count">0 selezionati</span>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="mini-action-btn" onclick="setAllSingoloAlunni(true)">Tutti</button>
+          <button type="button" class="mini-action-btn" onclick="setAllSingoloAlunni(false)">Nessuno</button>
+        </div>
+      </div>
+      <div id="s-alunni-list" class="alunni-flag-list">
+        <div style="color:var(--muted);font-size:13px;padding:6px;">Scegli una classe per visualizzare gli alunni.</div>
+      </div>
+      <div id="s-supporto-box" class="support-banner hidden"></div>
+
+      <label>Materia</label>
+      <select id="s-materia" onchange="renderQuickButtons()">
+        <option value="TECNOLOGIA">TECNOLOGIA</option>
+        <option value="SISTEMI">SISTEMI</option>
+        <option value="DISEGNO">DISEGNO</option>
+      </select>
+
+      <label>Annotazione rapida (+0.25 / -0.25)</label>
+      <div class="sign-row">
+        <button type="button" id="btn-plus" class="sign-btn plus" title="Annotazione positiva (+0.25)" onclick="selectPositiva()">+</button>
+        <button type="button" id="btn-minus" class="sign-btn minus" title="Annotazione negativa (-0.25) senza motivazione" onclick="selectMinusSenzaDesc()">-</button>
+      </div>
+
+      <label id="quick-label">Pulsanti rapidi negativi</label>
+      <div id="quick-btns" class="row"></div>
+
+      <button id="s-btn" class="primary-btn" onclick="saveSingolo()">REGISTRA ANNOTAZIONE</button>
+      <div id="s-status" class="status"></div>
+    </div>
+
+    <!-- 2. CARICAMENTO VERIFICA (USO QUOTIDIANO) -->
+    <div id="view-verifica" class="card hidden">
+      <h2>Caricamento Verifica</h2>
+
+      <div class="meta-grid">
+        <div>
+          <label>Classe</label>
+          <div id="v-classe-btns" class="class-btn-group">
+            <button type="button" class="class-btn" data-cl="3AM" onclick="selectClasse('verifica', '3AM')">3AM</button>
+            <button type="button" class="class-btn" data-cl="4AM" onclick="selectClasse('verifica', '4AM')">4AM</button>
+            <button type="button" class="class-btn" data-cl="5AM" onclick="selectClasse('verifica', '5AM')">5AM</button>
+          </div>
+          <input type="hidden" id="v-classe" value="">
+        </div>
+
+        <div>
+          <label>Data comune</label>
+          <input type="date" id="v-data" onchange="loadVerificaGrid()">
+        </div>
+
+        <div>
+          <label>Materia</label>
+          <select id="v-materia" onchange="recalcAllVerificaRows()">
+            <option value="TECNOLOGIA">TECNOLOGIA</option>
+            <option value="SISTEMI">SISTEMI</option>
+            <option value="DISEGNO">DISEGNO</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Argomento comune</label>
+          <input type="text" id="v-argomento" placeholder="Es: Fresatrice, PLC, Quotatura">
+        </div>
+      </div>
+
+      <div id="v-existing-bar" class="info-box hidden" style="margin-bottom:12px;">
+        <div class="row" style="justify-content:space-between;">
+          <div style="flex:1;min-width:220px;">
+            <label style="margin-top:0;">Verifiche trovate in questa data</label>
+            <select id="v-existing-select" onchange="applyExistingVerificaSelection()">
+              <option value="">-- Nuova verifica --</option>
+            </select>
+          </div>
+          <button type="button" class="sec-btn" style="align-self:flex-end;" onclick="startNewVerificaInDate()">+ Nuova verifica</button>
+        </div>
+      </div>
+
+      <div id="v-grid-wrap" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Alunno</th>
+              <th>Griglia Dip.</th>
+              <th>Annot. periodo</th>
+              <th>Proposta</th>
+              <th>Voto Mastercom</th>
+            </tr>
+          </thead>
+          <tbody id="v-tbody"></tbody>
+        </table>
+      </div>
+
+      <button id="v-btn" class="primary-btn hidden" onclick="saveVerificaGrid()">SALVA GRIGLIA VERIFICA</button>
+      <div id="v-status" class="status"></div>
+    </div>
+
+    <!-- 3. PROSPETTO IN SOLA LETTURA (SCHEDA ALUNNO AL CLIC SUL NOME) -->
+    <div id="view-prospetto" class="card hidden">
+      <h2>Prospetto Classe</h2>
+      <div style="text-align:center;"><span id="p-mode-pill" class="pill">SOLA LETTURA</span></div>
+
+      <label>Seleziona classe (una alla volta)</label>
+      <div id="p-classe-btns" class="class-btn-group">
+        <button type="button" class="class-btn" data-cl="3AM" onclick="selectClasse('prospetto', '3AM')">3AM</button>
+        <button type="button" class="class-btn" data-cl="4AM" onclick="selectClasse('prospetto', '4AM')">4AM</button>
+        <button type="button" class="class-btn" data-cl="5AM" onclick="selectClasse('prospetto', '5AM')">5AM</button>
+      </div>
+      <input type="hidden" id="p-classe" value="">
+
+      <div id="p-toolbar" class="toolbar hidden">
+        <button id="p-toggle-edit" type="button" class="sec-btn" onclick="toggleEditMode()">🔓 Attiva Elimina</button>
+        <button type="button" class="sec-btn pdf" onclick="exportProspettoPdf()">📄 Esporta / Stampa PDF</button>
+      </div>
+
+      <div id="p-status" class="status"></div>
+      <div id="p-wrap" class="table-wrap hidden">
+        <table id="p-table"></table>
+      </div>
+    </div>
+
+    <!-- 4. GESTIONE & MANUTENZIONE ANNO SCOLASTICO -->
+    <div id="view-classi" class="card narrow hidden">
+      <h2>Gestione &amp; Anno Scolastico</h2>
+
+      <div id="anno-info" class="info-box">⏳ Caricamento anno attivo...</div>
+
+      <h3>Inserimento alunni (anche in corso d'anno)</h3>
+      <div class="ind-sub" style="margin-top:0;">Utile per aggiungere nuovi iscritti o trasferiti durante l'anno nella classe attiva.</div>
+
+      <label>Classe di destinazione</label>
+      <div id="c-classe-btns" class="class-btn-group">
+        <button type="button" class="class-btn active" data-cl="3AM" onclick="selectClasse('classi', '3AM')">3AM</button>
+        <button type="button" class="class-btn" data-cl="4AM" onclick="selectClasse('classi', '4AM')">4AM</button>
+        <button type="button" class="class-btn" data-cl="5AM" onclick="selectClasse('classi', '5AM')">5AM</button>
+      </div>
+      <input type="hidden" id="c-classe" value="3AM">
+
+      <label>Nomi e cognomi (uno per riga)</label>
+      <textarea id="c-nomi" placeholder="Rossi Mario&#10;Bianchi Luca&#10;Verdi Giulia"></textarea>
+
+      <button id="c-add-btn" class="primary-btn" onclick="addAlunniBatch()">AGGIUNGI ALUNNI ALLA CLASSE</button>
+
+      <hr class="section-divider">
+
+      <div class="danger-zone">
+        <h3 style="margin-top:0;color:#ff8a84;">Scorrimento di fine anno (azione annuale)</h3>
+        <div class="info-box" style="margin-top:6px;">
+          Da eseguire <strong>una volta a fine anno</strong>: promuove <strong>3AM → 4AM</strong> e <strong>4AM → 5AM</strong>, segna la <strong>5AM</strong> come diplomati e crea una nuova <strong>3AM</strong>, conservando lo storico.
+        </div>
+
+        <label class="flag-item" style="margin-top:12px;background:#1a1616;border-color:rgba(255,69,58,0.45);">
+          <input type="checkbox" id="c-unlock-anno" onchange="toggleAnnoDangerPanel()">
+          <span>Sblocca funzioni di fine anno (evita clic per errore)</span>
+        </label>
+
+        <div id="c-anno-panel" class="danger-panel hidden">
+          <label>Etichetta nuovo anno scolastico</label>
+          <input type="text" id="c-nuovo-anno" placeholder="Es: 2027-2028">
+
+          <button id="c-avanza-btn" class="primary-btn danger-btn" onclick="avanzaAnno()">ESEGUI SCORRIMENTO ANNO</button>
+        </div>
+      </div>
+
+      <div id="c-status" class="status"></div>
+    </div>
+  </div>
+
+  <!-- MODALE SCHEDA ALUNNO (APERTA CLICCANDO SUL NOME NEL PROSPETTO) -->
+  <div id="scheda-modal" class="modal-backdrop hidden">
+    <div class="modal-card narrow-modal">
+      <h2 id="sm-title">Scheda Alunno</h2>
+      <div id="sm-sub" class="ind-sub" style="text-align:center;"></div>
+
+      <label>Alunno della classe</label>
+      <select id="sm-alunno-select" onchange="populateSchedaModalForm()"></select>
+
+      <label>Nome e cognome</label>
+      <input type="text" id="sm-nome-cognome" placeholder="Es: Rossi Mario">
+
+      <label>Profilo di riferimento</label>
+      <div class="flag-grid">
+        <label class="flag-item">
+          <input type="radio" name="sm-profilo" value="nessuno" onchange="syncSchedaModalCoerenza()">
+          <span>Nessuno</span>
+        </label>
+        <label class="flag-item">
+          <input type="radio" name="sm-profilo" value="dsa" onchange="syncSchedaModalCoerenza()">
+          <span>DSA (PDP)</span>
+        </label>
+        <label class="flag-item">
+          <input type="radio" name="sm-profilo" value="104" onchange="syncSchedaModalCoerenza()">
+          <span>Legge 104 (PEI)</span>
+        </label>
+        <label class="flag-item">
+          <input type="radio" name="sm-profilo" value="bes" onchange="syncSchedaModalCoerenza()">
+          <span>BES (PDP)</span>
+        </label>
+      </div>
+
+      <div id="sm-dsa-box" class="flag-group">
+        <div class="ind-title" style="margin-bottom:2px;">Disturbi DSA (solo se profilo = DSA)</div>
+        <div class="flag-grid">
+          <label id="sm-lbl-dsa-dislessia" class="flag-item">
+            <input type="checkbox" id="sm-dsa-dislessia">
+            <span>📖 Dislessia</span>
+          </label>
+          <label id="sm-lbl-dsa-disortografia" class="flag-item">
+            <input type="checkbox" id="sm-dsa-disortografia">
+            <span>✍️ Disortografia</span>
+          </label>
+          <label id="sm-lbl-dsa-disgrafia" class="flag-item">
+            <input type="checkbox" id="sm-dsa-disgrafia">
+            <span>🖊️ Disgrafia</span>
+          </label>
+          <label id="sm-lbl-dsa-discalculia" class="flag-item">
+            <input type="checkbox" id="sm-dsa-discalculia">
+            <span>🧮 Discalculia</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="sm-obiettivi-box" class="flag-group">
+        <div class="ind-title" style="margin-bottom:2px;">Obiettivi / Percorso</div>
+        <div id="sm-obiettivi-note" class="ind-sub" style="margin-bottom:6px;"></div>
+        <div class="flag-grid">
+          <label id="sm-lbl-obj-minimi" class="flag-item">
+            <input type="checkbox" id="sm-obj-minimi" onchange="toggleModalObiettivo104('minimi')">
+            <span>Obiettivi minimi</span>
+          </label>
+          <label id="sm-lbl-obj-diff" class="flag-item">
+            <input type="checkbox" id="sm-obj-diff" onchange="toggleModalObiettivo104('differenziati')">
+            <span>Obiettivi differenziati</span>
+          </label>
+        </div>
+      </div>
+
+      <label>Note / Misure compensative o dispensative</label>
+      <textarea id="sm-note" placeholder="Es: tempi aggiuntivi, formulario, supporto visivo..."></textarea>
+
+      <label>Filtro materia per esportazione PDF singolo</label>
+      <select id="sm-materia-filter">
+        <option value="TUTTE">Tutte le materie</option>
+        <option value="TECNOLOGIA">TECNOLOGIA</option>
+        <option value="SISTEMI">SISTEMI</option>
+        <option value="DISEGNO">DISEGNO</option>
+      </select>
+
+      <div id="sm-status" class="status"></div>
+
+      <div class="row" style="margin-top:12px;">
+        <button type="button" class="sec-btn" style="flex:1;padding:12px;" onclick="closeSchedaModal()">Chiudi</button>
+        <button type="button" class="sec-btn pdf" style="flex:1;padding:12px;" onclick="exportSingoloAlunnoPdf()">📄 PDF Alunno</button>
+        <button id="sm-save-btn" type="button" class="primary-btn" style="flex:2;margin-top:0;" onclick="saveSchedaModal()">SALVA SCHEDA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE GRIGLIA VALUTAZIONE ATTIVITÀ DI LABORATORIO (CONOSCENZE / ABILITÀ / COMPETENZE) -->
+  <div id="griglia-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2 id="gm-title">Griglia Laboratorio</h2>
+      <div id="gm-sub" class="ind-sub" style="text-align:center;"></div>
+
+      <div class="ind-box">
+        <div class="ind-header">
+          <span class="ind-pill pill-conoscenze">1. Conoscenze</span>
+          <span class="ind-max">Peso massimo: 3.0 pt</span>
+        </div>
+        <div class="ind-title">Teoria, norme tecniche e di sicurezza, principi (termodinamica, elettrotecnica, idraulica), cicli e parametri</div>
+        <div class="ind-sub">Valuta cosa sa e ricorda l'alunno su regole, concetti tecnici, sicurezza e impostazioni teoriche.</div>
+        <select id="gm-ind1" onchange="updateModalPreview()">
+          <option value="">-- Seleziona livello Conoscenze --</option>
+          <option value="0.6">0.6 — Gravemente lacunose (nozioni assenti o frammentarie)</option>
+          <option value="1.1">1.1 — Insufficienti (nozioni superficiali con errori)</option>
+          <option value="1.7">1.7 — Essenziali / adeguate (basi corrette ma semplici)</option>
+          <option value="2.4">2.4 — Buone / precise (quadro chiaro e normativamente corretto)</option>
+          <option value="3.0">3.0 — Ottime / complete (padronanza completa e approfondita)</option>
+        </select>
+        <div id="gm-desc1" class="ind-desc hidden"></div>
+      </div>
+
+      <div class="ind-box">
+        <div class="ind-header">
+          <span class="ind-pill pill-abilita">2. Abilità</span>
+          <span class="ind-max">Peso massimo: 5.0 pt</span>
+        </div>
+        <div class="ind-title">Uso pratico di strumenti, macchine utensili tradizionali/CN, pannelli pneumatici/elettropneumatici, CAD/software e relazione</div>
+        <div class="ind-sub">Valuta come esegue in pratica le operazioni tecniche, la cura esecutiva e il grado di autonomia operativa.</div>
+        <select id="gm-ind2" onchange="updateModalPreview()">
+          <option value="">-- Seleziona livello Abilità --</option>
+          <option value="1.0">1.0 — Gravemente carenti (esecuzione bloccata o non autonoma)</option>
+          <option value="1.4">1.4 — Insufficienti (imprecisioni frequenti, serve guida continua)</option>
+          <option value="3.1">3.1 — Essenziali / adeguate (esecuzione corretta con saltuari aiuti)</option>
+          <option value="4.0">4.0 — Buone / autonome (operatività ordinata e precisa con buona autonomia)</option>
+          <option value="5.0">5.0 — Ottime / pienamente autonome (esecuzione accurata e autonoma)</option>
+        </select>
+        <div id="gm-desc2" class="ind-desc hidden"></div>
+      </div>
+
+      <div class="ind-box">
+        <div class="ind-header">
+          <span class="ind-pill pill-competenze">3. Competenze</span>
+          <span class="ind-max">Peso massimo: 2.0 pt</span>
+        </div>
+        <div class="ind-title">Integrazione teoria-pratica: controllo misure, impostazione/verifica parametri, programmazione e gestione criticità</div>
+        <div class="ind-sub">Valuta come mette insieme conoscenze e abilità in situazione reale per controllare il lavoro e risolvere problemi.</div>
+        <select id="gm-ind3" onchange="updateModalPreview()">
+          <option value="">-- Seleziona livello Competenze --</option>
+          <option value="0.3">0.3 — Non raggiunte (non applica regole e criteri al caso pratico)</option>
+          <option value="0.6">0.6 — Limitate (applicazione solo mnemonica o guidata)</option>
+          <option value="1.2">1.2 — Adeguate (gestione corretta su casi operativi standard)</option>
+          <option value="1.6">1.6 — Buone (controllo consapevole e adattamento efficace)</option>
+          <option value="2.0">2.0 — Avanzate (piena autonomia decisionale, controllo e verifica)</option>
+        </select>
+        <div id="gm-desc3" class="ind-desc hidden"></div>
+      </div>
+
+      <div id="gm-preview" class="preview-box"></div>
+
+      <div class="row" style="margin-top:16px;">
+        <button type="button" class="sec-btn" style="flex:1;padding:12px;" onclick="closeGrigliaModal()">Annulla</button>
+        <button type="button" class="primary-btn" style="flex:2;margin-top:0;" onclick="applyGrigliaModal()">APPLICA VOTO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nuvola flottante per dettaglio annotazioni periodo / note supporto / dettaglio griglia -->
+  <div id="nuvola-tooltip" class="nuvola-box"></div>
+
+  <div id="print-area"></div>
+
+  <script>
+    const SUPABASE_URL = "https://dgdlldmskwkgummpdgnx.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_Yv8ob9MdEaYb9fcsavar8Q_nCLc0HX0";
+    const ALLOWED_EMAIL = "paci.matt@ittmarconiforli.edu.it";
+    const GRIGLIE_STORAGE_KEY = "sm_griglie_valutazione_v1";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const QUICK_NEG_BY_MATERIA = {
+      TECNOLOGIA: [
+        { label: "📱 TELEFONO", desc: "Telefono" },
+        { label: "⚠️ NO DPI", desc: "No DPI" },
+        { label: "⚙️ PARAMETRI", desc: "Errati Parametri" },
+        { label: "🧹 NO PULIZIA", desc: "No Pulizia" },
+        { label: "📦 NO RIORDINO", desc: "Attrezzature non a posto" }
+      ],
+      SISTEMI: [
+        { label: "📱 TELEFONO", desc: "Telefono" },
+        { label: "⚡ ERRORE CABLAGGIO", desc: "Errore Cablaggio" },
+        { label: "📦 NO RIORDINO", desc: "Attrezzature non a posto" }
+      ],
+      DISEGNO: [
+        { label: "📱 TELEFONO", desc: "Telefono" },
+        { label: "💻 RISPETTO PC", desc: "Rispetto PC" }
+      ]
+    };
+
+    const RUBRICA_DESCRIZIONI = {
+      ind1: {
+        "0.6": "Conoscenze molto lacunose o assenti: non individua norme, sicurezza, cicli o parametri di base.",
+        "1.1": "Conoscenze superficiali e frammentarie: riconosce solo pochi elementi con incertezze o errori.",
+        "1.7": "Conoscenze essenziali ma adeguate: coglie le regole, i cicli e i parametri principali in modo corretto.",
+        "2.4": "Conoscenze buone e precise: espone e applica norme, cicli e parametri in modo chiaro e ordinato.",
+        "3.0": "Conoscenze complete e approfondite: padroneggia con sicurezza teoria, norme, cicli e parametri."
+      },
+      ind2: {
+        "1.0": "Abilità gravemente carenti: non riesce a operare su strumenti, macchine, pannelli o software anche se guidato.",
+        "1.4": "Abilità insufficienti: l'uso di strumenti, macchine o software è incerto e richiede assistenza continua.",
+        "3.1": "Abilità essenziali ma adeguate: esegue le operazioni pratiche in modo corretto con supporto solo occasionale.",
+        "4.0": "Abilità buone e autonome: opera con sicurezza e precisione su strumenti, macchine, pannelli o CAD/relazione.",
+        "5.0": "Abilità ottime e pienamente autonome: esecuzione precisa, pulita e sicura senza bisogno di aiuti."
+      },
+      ind3: {
+        "0.3": "Competenze non raggiunte: non collega teoria e pratica né verifica misure o parametri durante l'attività.",
+        "0.6": "Competenze limitate: replica passaggi o misure solo se guidato, senza verificare la coerenza del risultato.",
+        "1.2": "Competenze adeguate: controlla misure, parametri o programmazione in modo coerente su prove standard.",
+        "1.6": "Competenze buone: verifica criticamente misure e parametri e corregge eventuali scostamenti in autonomia.",
+        "2.0": "Competenze avanzate: integra teoria, misura, programmazione e controllo con piena padronanza operativa."
+      }
+    };
+
+    let selezioneAnnotazione = { verso: "neg", desc: "Telefono", quickIndex: 0 };
+    let annoAttivoCache = null;
+    let editModeProspetto = false;
+    let ultimoProspettoData = null;
+
+    let verificaColsCache = [];
+    let verificaRegsCache = [];
+    let verificheInDataCache = [];
+    let activeVerificaColId = null;
+    let grigliaPerAlunno = new Map();
+    let activeModalIscId = null;
+    let activeModalNome = "";
+    let appInitialized = false;
+
+    let singoloIscrizioniList = [];
+    let singoloSelectedIds = new Set();
+
+    function readGriglieStore() {
+      try {
+        const raw = localStorage.getItem(GRIGLIE_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_e) {
+        return {};
+      }
+    }
+
+    function writeGriglieStore(store) {
+      try {
+        localStorage.setItem(GRIGLIE_STORAGE_KEY, JSON.stringify(store));
+      } catch (_e) {
+        // Ignora eventuale quota piena
+      }
+    }
+
+    function buildGrigliaKey(iscId, dataEvento, materia, colId = null) {
+      if (colId) {
+        return `col_${colId}__isc_${iscId}`;
+      }
+      return `draft_${iscId}__${dataEvento || "nodate"}__${materia || "NOMAT"}`;
+    }
+
+    function normalizeGrigliaPayload(rawGriglia, fallbackMeta = {}) {
+      if (!rawGriglia || typeof rawGriglia !== "object" || typeof rawGriglia.base !== "number") {
+        return null;
+      }
+      return {
+        iscId: String(rawGriglia.iscId || fallbackMeta.iscId || ""),
+        colId: rawGriglia.colId ? String(rawGriglia.colId) : (fallbackMeta.colId ? String(fallbackMeta.colId) : null),
+        dataEvento: rawGriglia.dataEvento || fallbackMeta.dataEvento || "",
+        materia: rawGriglia.materia || fallbackMeta.materia || "",
+        argomento: rawGriglia.argomento || fallbackMeta.argomento || "",
+        i1: rawGriglia.i1 || "",
+        i2: rawGriglia.i2 || "",
+        i3: rawGriglia.i3 || "",
+        base: rawGriglia.base,
+        annotazioniPeriodo: typeof rawGriglia.annotazioniPeriodo === "number" ? rawGriglia.annotazioniPeriodo : 0,
+        proposta: rawGriglia.proposta || "",
+        votoFinale: rawGriglia.votoFinale || "",
+        updatedAt: rawGriglia.updatedAt || new Date().toISOString()
+      };
+    }
+
+    function saveGrigliaRecordToStore(iscId, dataEvento, materia, record, colId = null) {
+      const normalized = normalizeGrigliaPayload(record, { iscId, dataEvento, materia, colId });
+      if (!normalized) return;
+
+      const store = readGriglieStore();
+      const keyByCol = colId ? buildGrigliaKey(iscId, dataEvento, materia, colId) : null;
+      const keyByDraft = buildGrigliaKey(iscId, dataEvento, materia, null);
+
+      if (keyByCol) store[keyByCol] = normalized;
+      store[keyByDraft] = normalized;
+      writeGriglieStore(store);
+    }
+
+    function findGrigliaRecord(iscId, dataEvento, materia, colId = null, dbGrigliaJson = null) {
+      const fromDb = normalizeGrigliaPayload(dbGrigliaJson, { iscId, dataEvento, materia, colId });
+      if (fromDb) {
+        saveGrigliaRecordToStore(iscId, dataEvento, materia, fromDb, colId);
+        return fromDb;
+      }
+
+      const store = readGriglieStore();
+      if (colId) {
+        const kCol = buildGrigliaKey(iscId, dataEvento, materia, colId);
+        if (store[kCol]) return store[kCol];
+      }
+      const kDraft = buildGrigliaKey(iscId, dataEvento, materia, null);
+      if (store[kDraft]) return store[kDraft];
+
+      const candidates = Object.values(store).filter(item =>
+        item &&
+        String(item.iscId) === String(iscId) &&
+        (!dataEvento || item.dataEvento === dataEvento) &&
+        (!materia || item.materia === materia)
+      );
+      if (candidates.length === 0) return null;
+      candidates.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+      return candidates[0];
+    }
+
+    function normalizeAlunnoRecord(raw) {
+      return {
+        id: raw.id,
+        nome_cognome: raw.nome_cognome,
+        profilo_tipo: raw.profilo_tipo || "nessuno",
+        dsa_dislessia: Boolean(raw.dsa_dislessia),
+        dsa_disortografia: Boolean(raw.dsa_disortografia),
+        dsa_disgrafia: Boolean(raw.dsa_disgrafia),
+        dsa_discalculia: Boolean(raw.dsa_discalculia),
+        tipo_obiettivi: raw.tipo_obiettivi || null,
+        note_supporto: raw.note_supporto || ""
+      };
+    }
+
+    function getDsaDisturbiItems(alunno) {
+      if (!alunno || alunno.profilo_tipo !== "dsa") return [];
+      const items = [];
+      if (alunno.dsa_dislessia) items.push({ icon: "📖", label: "Dislessia" });
+      if (alunno.dsa_disortografia) items.push({ icon: "✍️", label: "Disortografia" });
+      if (alunno.dsa_disgrafia) items.push({ icon: "🖊️", label: "Disgrafia" });
+      if (alunno.dsa_discalculia) items.push({ icon: "🧮", label: "Discalculia" });
+      return items;
+    }
+
+    function getAlunnoBadgeInfo(alunno) {
+      if (!alunno || !alunno.profilo_tipo || alunno.profilo_tipo === "nessuno") {
+        return null;
+      }
+      if (alunno.profilo_tipo === "dsa") {
+        const items = getDsaDisturbiItems(alunno);
+        const iconsText = items.map(it => it.icon).join(" ");
+        const namesText = items.map(it => it.label).join(", ");
+        const shortText = items.length > 0 ? `DSA ${iconsText}` : "DSA";
+        const fullText = `DSA • PDP${items.length > 0 ? ` — ${namesText} (${iconsText})` : ""}`;
+        return { cssClass: "badge-dsa", shortText, fullText };
+      }
+      if (alunno.profilo_tipo === "104") {
+        const objLabel = alunno.tipo_obiettivi === "differenziati"
+          ? "Ob. differenziati"
+          : (alunno.tipo_obiettivi === "minimi" ? "Ob. minimi" : "PEI");
+        return {
+          cssClass: "badge-104",
+          shortText: `104 • ${objLabel}`,
+          fullText: `Legge 104 • ${objLabel}`
+        };
+      }
+      if (alunno.profilo_tipo === "bes") {
+        return {
+          cssClass: "badge-bes",
+          shortText: "BES",
+          fullText: "BES • PDP"
+        };
+      }
+      return null;
+    }
+
+    function buildAlunnoBadgeHtml(alunno) {
+      const info = getAlunnoBadgeInfo(alunno);
+      if (!info) return "";
+      const noteTitle = alunno.note_supporto ? ` — ${alunno.note_supporto}` : "";
+      const safeTitle = `${info.fullText}${noteTitle}`.replace(/"/g, "&quot;");
+      return `<span class="alunno-badge ${info.cssClass}" title="${safeTitle}">${info.shortText}</span>`;
+    }
+
+    function setClasseButtonsActive(groupId, codiceClasse) {
+      const group = document.getElementById(groupId);
+      if (!group) return;
+      group.querySelectorAll(".class-btn").forEach(btn => {
+        btn.classList.toggle("active", Boolean(codiceClasse) && btn.getAttribute("data-cl") === codiceClasse);
+      });
+    }
+
+    async function selectClasse(sezione, codiceClasse) {
+      if (sezione === "singolo") {
+        const input = document.getElementById("s-classe");
+        const nextVal = input.value === codiceClasse ? "" : codiceClasse;
+        input.value = nextVal;
+        setClasseButtonsActive("s-classe-btns", nextVal);
+        await loadSingoloAlunniFlags();
+      } else if (sezione === "verifica") {
+        document.getElementById("v-classe").value = codiceClasse;
+        setClasseButtonsActive("v-classe-btns", codiceClasse);
+        await loadVerificaGrid();
+      } else if (sezione === "prospetto") {
+        const input = document.getElementById("p-classe");
+        const nextVal = input.value === codiceClasse ? "" : codiceClasse;
+        input.value = nextVal;
+        setClasseButtonsActive("p-classe-btns", nextVal);
+        await loadProspetto();
+      } else if (sezione === "classi") {
+        document.getElementById("c-classe").value = codiceClasse;
+        setClasseButtonsActive("c-classe-btns", codiceClasse);
+      }
+    }
+
+    function formatVotoMastercom(num) {
+      const q = Math.round(num * 4) / 4;
+      const baseInt = Math.floor(q);
+      const frac = Math.round((q - baseInt) * 100) / 100;
+      if (frac === 0) return String(baseInt);
+      if (frac === 0.25) return `${baseInt}+`;
+      if (frac === 0.5) return `${baseInt}.5`;
+      if (frac === 0.75) return `${baseInt + 1}-`;
+      return String(q);
+    }
+
+    function buildMastercomOptionsHtml() {
+      const opts = ['<option value="">-- Voto --</option>'];
+      for (let v = 10; v >= 1; v -= 0.25) {
+        const valNum = Math.round(v * 100) / 100;
+        const label = formatVotoMastercom(valNum);
+        opts.push(`<option value="${label}">${label}</option>`);
+      }
+      return opts.join("");
+    }
+
+    const MASTERCOM_OPTIONS_HTML = buildMastercomOptionsHtml();
+
+    function showAuthError(message, showRetry = true) {
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("auth-gate").classList.remove("hidden");
+      document.getElementById("auth-msg").innerText = "Accesso non completato.";
+      const errBox = document.getElementById("auth-error");
+      errBox.innerText = message;
+      errBox.classList.remove("hidden");
+      document.getElementById("auth-retry-btn").classList.toggle("hidden", !showRetry);
+    }
+
+    async function triggerGoogleLogin(manual = false) {
+      const attemptKey = "sm_google_oauth_attempt";
+      const now = Date.now();
+      const lastAttempt = Number(sessionStorage.getItem(attemptKey) || "0");
+
+      if (!manual && now - lastAttempt < 12000) {
+        showAuthError("Reindirizzamento Google in sospeso o interrotto. Usa il pulsante qui sotto per riprovare.");
+        return;
+      }
+
+      sessionStorage.setItem(attemptKey, String(now));
+      document.getElementById("auth-error").classList.add("hidden");
+      document.getElementById("auth-retry-btn").classList.add("hidden");
+      document.getElementById("auth-msg").innerText = "⏳ Reindirizzamento a Google per l'account scolastico...";
+
+      const redirectTo = window.location.origin + window.location.pathname;
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo,
+          queryParams: {
+            prompt: "select_account"
+          }
+        }
+      });
+
+      if (error) {
+        sessionStorage.removeItem(attemptKey);
+        showAuthError("Errore avvio login Google: " + error.message);
+      }
+    }
+
+    async function signOutAccount() {
+      sessionStorage.removeItem("sm_google_oauth_attempt");
+      annoAttivoCache = null;
+      await sb.auth.signOut();
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("auth-gate").classList.remove("hidden");
+      document.getElementById("auth-error").classList.add("hidden");
+      document.getElementById("auth-msg").innerText = "⏳ Disconnessione in corso...";
+      await triggerGoogleLogin(true);
+    }
+
+    function initAppOnce() {
+      if (appInitialized) return;
+      appInitialized = true;
+      renderQuickButtons();
+      syncAnnotazioneUI();
+      const oggi = new Date();
+      const yyyy = oggi.getFullYear();
+      const mm = String(oggi.getMonth() + 1).padStart(2, "0");
+      const dd = String(oggi.getDate()).padStart(2, "0");
+      document.getElementById("v-data").value = `${yyyy}-${mm}-${dd}`;
+      refreshAnnoBox();
+      window.addEventListener("scroll", hideNuvola, true);
+    }
+
+    async function handleSession(session) {
+      const email = session && session.user && session.user.email
+        ? session.user.email.trim().toLowerCase()
+        : "";
+
+      if (!email) {
+        document.getElementById("app-shell").classList.add("hidden");
+        document.getElementById("auth-gate").classList.remove("hidden");
+        await triggerGoogleLogin(false);
+        return;
+      }
+
+      if (email !== ALLOWED_EMAIL.toLowerCase()) {
+        sessionStorage.removeItem("sm_google_oauth_attempt");
+        await sb.auth.signOut();
+        showAuthError(
+          `L'account "${email}" non è autorizzato. È consentito solo l'account scolastico ${ALLOWED_EMAIL}.`
+        );
+        return;
+      }
+
+      sessionStorage.removeItem("sm_google_oauth_attempt");
+      document.getElementById("auth-gate").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      document.getElementById("session-email").innerText = email;
+      initAppOnce();
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      sb.auth.onAuthStateChange((_event, session) => {
+        handleSession(session);
+      });
+
+      const { data, error } = await sb.auth.getSession();
+      if (error) {
+        showAuthError("Errore verifica sessione: " + error.message);
+        return;
+      }
+      await handleSession(data.session);
+    });
+
+    function resetAnnoDangerLock() {
+      const cb = document.getElementById("c-unlock-anno");
+      const panel = document.getElementById("c-anno-panel");
+      if (cb) cb.checked = false;
+      if (panel) panel.classList.add("hidden");
+    }
+
+    function toggleAnnoDangerPanel() {
+      const unlocked = Boolean(document.getElementById("c-unlock-anno").checked);
+      document.getElementById("c-anno-panel").classList.toggle("hidden", !unlocked);
+    }
+
+    function showTab(tab) {
+      hideNuvola();
+      if (tab !== "classi") {
+        resetAnnoDangerLock();
+      }
+      ["singolo", "verifica", "prospetto", "classi"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+      });
+      if (tab === "classi") refreshAnnoBox();
+    }
+
+    function syncAnnotazioneUI() {
+      const isPos = selezioneAnnotazione.verso === "pos";
+      const isPlainMinus = selezioneAnnotazione.verso === "neg" && selezioneAnnotazione.quickIndex === null;
+
+      document.getElementById("btn-plus").classList.toggle("selected", isPos);
+      document.getElementById("btn-minus").classList.toggle("selected", isPlainMinus);
+
+      document.querySelectorAll(".quick-btn").forEach((b, idx) => {
+        b.classList.toggle("selected", selezioneAnnotazione.verso === "neg" && selezioneAnnotazione.quickIndex === idx);
+      });
+    }
+
+    function selectPositiva() {
+      selezioneAnnotazione = { verso: "pos", desc: null, quickIndex: null };
+      syncAnnotazioneUI();
+    }
+
+    function selectMinusSenzaDesc() {
+      selezioneAnnotazione = { verso: "neg", desc: null, quickIndex: null };
+      syncAnnotazioneUI();
+    }
+
+    function renderQuickButtons() {
+      const mat = document.getElementById("s-materia").value;
+      const items = QUICK_NEG_BY_MATERIA[mat] || [];
+      selezioneAnnotazione = items.length > 0
+        ? { verso: "neg", desc: items[0].desc, quickIndex: 0 }
+        : { verso: "neg", desc: null, quickIndex: null };
+      document.getElementById("quick-label").innerText = `Pulsanti rapidi negativi ${mat}`;
+      document.getElementById("quick-btns").innerHTML = items.map((it, i) => (
+        `<button type="button" class="quick-btn" onclick="applyQuickNeg(${i})">${it.label}</button>`
+      )).join("");
+      syncAnnotazioneUI();
+    }
+
+    function applyQuickNeg(index) {
+      const mat = document.getElementById("s-materia").value;
+      const it = (QUICK_NEG_BY_MATERIA[mat] || [])[index];
+      if (!it) return;
+      selezioneAnnotazione = { verso: "neg", desc: it.desc, quickIndex: index };
+      syncAnnotazioneUI();
+    }
+
+    async function getAnnoAttivo(forceRefresh = false) {
+      if (annoAttivoCache && !forceRefresh) return annoAttivoCache;
+      const { data, error } = await sb
+        .from("anni_scolastici")
+        .select("id, etichetta")
+        .eq("attivo", true)
+        .limit(1);
+      if (error) throw new Error("Errore lettura anno scolastico: " + error.message);
+      if (!data || data.length === 0) {
+        throw new Error("Nessun anno scolastico con attivo = true trovato (controlla tabella o RLS).");
+      }
+      annoAttivoCache = data[0];
+      return data[0];
+    }
+
+    async function refreshAnnoBox() {
+      const box = document.getElementById("anno-info");
+      try {
+        const anno = await getAnnoAttivo(true);
+        box.innerHTML = `Anno scolastico attivo: <strong>${anno.etichetta}</strong>`;
+        const parti = anno.etichetta.split("-");
+        if (parti.length === 2 && !document.getElementById("c-nuovo-anno").value) {
+          const y1 = Number(parti[0]) + 1;
+          const y2 = Number(parti[1]) + 1;
+          if (!Number.isNaN(y1) && !Number.isNaN(y2)) {
+            document.getElementById("c-nuovo-anno").value = `${y1}-${y2}`;
+          }
+        }
+      } catch (e) {
+        box.innerHTML = `<span style="color:var(--neg);">❌ ${e.message}</span>`;
+      }
+    }
+
+    async function getClasseAnnoId(codiceClasse) {
+      const anno = await getAnnoAttivo();
+      const { data, error } = await sb
+        .from("classi_anno")
+        .select("id")
+        .eq("anno_id", anno.id)
+        .eq("codice", codiceClasse)
+        .limit(1);
+      if (error) throw new Error("Errore lettura classe " + codiceClasse + ": " + error.message);
+      if (!data || data.length === 0) {
+        throw new Error("Classe " + codiceClasse + " non trovata per l'anno " + anno.etichetta + ".");
+      }
+      return data[0].id;
+    }
+
+    async function getIscrizioniClasse(classeAnnoId) {
+      const { data, error } = await sb
+        .from("iscrizioni")
+        .select("id, stato, alunni(id, nome_cognome, profilo_tipo, dsa_dislessia, dsa_disortografia, dsa_disgrafia, dsa_discalculia, tipo_obiettivi, note_supporto)")
+        .eq("classe_anno_id", classeAnnoId)
+        .eq("stato", "attivo");
+      if (error) throw new Error(error.message);
+      return (data || [])
+        .filter(r => r.alunni)
+        .map(r => ({
+          id: r.id,
+          stato: r.stato,
+          alunni: normalizeAlunnoRecord(r.alunni)
+        }))
+        .sort((a, b) => a.alunni.nome_cognome.localeCompare(b.alunni.nome_cognome, "it"));
+    }
+
+    function updateSingoloSelectedSummary() {
+      const countEl = document.getElementById("s-selected-count");
+      const box = document.getElementById("s-supporto-box");
+      const totalSelected = singoloSelectedIds.size;
+
+      if (countEl) {
+        countEl.innerText = `${totalSelected} selezionat${totalSelected === 1 ? "o" : "i"} su ${singoloIscrizioniList.length}`;
+      }
+
+      const selectedItems = singoloIscrizioniList.filter(item => singoloSelectedIds.has(String(item.id)));
+      const withSupport = selectedItems.filter(item => getAlunnoBadgeInfo(item.alunni) || item.alunni.note_supporto);
+
+      if (withSupport.length === 0) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      box.innerHTML = withSupport.map(item => {
+        const al = item.alunni;
+        const badge = getAlunnoBadgeInfo(al);
+        const badgeHtml = badge ? `<span class="alunno-badge ${badge.cssClass}" style="margin-left:0;">${badge.fullText}</span>` : "";
+        const noteHtml = al.note_supporto ? `<div style="margin-top:4px;color:var(--muted);">Note: <strong style="color:var(--text);">${al.note_supporto}</strong></div>` : "";
+        return `<div style="padding:4px 0;border-bottom:1px solid rgba(255,159,10,0.2);"><strong>${al.nome_cognome}</strong> ${badgeHtml}${noteHtml}</div>`;
+      }).join("");
+      box.classList.remove("hidden");
+    }
+
+    function toggleSingoloAlunnoFlag(iscId) {
+      const key = String(iscId);
+      const cb = document.getElementById(`s-flag-${key}`);
+      if (!cb) return;
+      cb.checked = !cb.checked;
+      if (cb.checked) singoloSelectedIds.add(key);
+      else singoloSelectedIds.delete(key);
+
+      const row = cb.closest(".alunno-check-row");
+      if (row) row.classList.toggle("checked", cb.checked);
+      updateSingoloSelectedSummary();
+    }
+
+    function setAllSingoloAlunni(checked) {
+      singoloSelectedIds.clear();
+      for (const item of singoloIscrizioniList) {
+        const key = String(item.id);
+        const cb = document.getElementById(`s-flag-${key}`);
+        if (cb) cb.checked = checked;
+        const row = cb ? cb.closest(".alunno-check-row") : null;
+        if (row) row.classList.toggle("checked", checked);
+        if (checked) singoloSelectedIds.add(key);
+      }
+      updateSingoloSelectedSummary();
+    }
+
+    async function loadSingoloAlunniFlags() {
+      const cl = document.getElementById("s-classe").value;
+      const listEl = document.getElementById("s-alunni-list");
+      const headerEl = document.getElementById("s-alunni-header");
+      const st = document.getElementById("s-status");
+
+      singoloIscrizioniList = [];
+      singoloSelectedIds.clear();
+      updateSingoloSelectedSummary();
+
+      if (!cl) {
+        headerEl.classList.add("hidden");
+        listEl.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:6px;">Scegli una classe per visualizzare gli alunni.</div>';
+        st.innerText = "";
+        return;
+      }
+
+      st.innerText = "⏳ Caricamento alunni...";
+      try {
+        const classeAnnoId = await getClasseAnnoId(cl);
+        const iscr = await getIscrizioniClasse(classeAnnoId);
+        singoloIscrizioniList = iscr;
+
+        if (iscr.length === 0) {
+          headerEl.classList.add("hidden");
+          listEl.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:6px;">Nessun alunno attivo in questa classe.</div>';
+          st.innerText = "";
+          return;
+        }
+
+        headerEl.classList.remove("hidden");
+        listEl.innerHTML = iscr.map(i => {
+          const key = String(i.id);
+          const badgeHtml = buildAlunnoBadgeHtml(i.alunni);
+          return `
+            <div class="alunno-check-row" onclick="toggleSingoloAlunnoFlag('${key}')">
+              <div class="alunno-check-left">
+                <input type="checkbox" id="s-flag-${key}" onclick="event.stopPropagation(); toggleSingoloAlunnoFlag('${key}'); this.checked = !this.checked;">
+                <span class="alunno-check-name">${i.alunni.nome_cognome}${badgeHtml}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+        updateSingoloSelectedSummary();
+        st.innerText = "";
+      } catch (e) {
+        headerEl.classList.add("hidden");
+        listEl.innerHTML = `<div style="color:var(--neg);font-size:13px;padding:6px;">❌ ${e.message}</div>`;
+        st.innerText = "";
+      }
+    }
+
+    async function saveSingolo() {
+      const btn = document.getElementById("s-btn");
+      const st = document.getElementById("s-status");
+      const cl = document.getElementById("s-classe").value;
+      const selectedIds = Array.from(singoloSelectedIds);
+      const materia = document.getElementById("s-materia").value;
+
+      if (!cl) {
+        alert("Seleziona una classe.");
+        return;
+      }
+      if (selectedIds.length === 0) {
+        alert("Seleziona almeno un alunno tramite flag.");
+        return;
+      }
+
+      const oggiIso = new Date().toISOString().slice(0, 10);
+      const classeAnnoId = await getClasseAnnoId(cl);
+      const isPos = selezioneAnnotazione.verso === "pos";
+      const motivazione = isPos ? null : (selezioneAnnotazione.desc || null);
+      const punti = isPos ? 0.25 : -0.25;
+
+      const colonnaPayload = {
+        classe_anno_id: classeAnnoId,
+        data_evento: oggiIso,
+        tipo: "annotazione",
+        materia: materia,
+        verso_annotazione: isPos ? "pos" : "neg",
+        descrizione_negativa: motivazione
+      };
+
+      btn.disabled = true;
+      st.innerText = "⏳ Salvataggio...";
+      try {
+        const { data: col, error: colErr } = await sb
+          .from("colonne_evento")
+          .insert(colonnaPayload)
+          .select("id")
+          .limit(1);
+        if (colErr) throw new Error(colErr.message);
+        if (!col || col.length === 0) throw new Error("Inserimento colonna non restituito.");
+
+        const colonnaId = col[0].id;
+        const regPayloads = selectedIds.map(iscrizioneId => ({
+          iscrizione_id: iscrizioneId,
+          colonna_id: colonnaId,
+          voto: null,
+          annotazione_punti: punti
+        }));
+
+        const { error: regErr } = await sb.from("registrazioni").insert(regPayloads);
+        if (regErr) throw new Error(regErr.message);
+
+        const labelMotivo = motivazione ? ` (${motivazione})` : "";
+        const segnoLabel = isPos ? "+" : "-";
+        st.innerText = `✅ Annotazione (${segnoLabel})${labelMotivo} registrata per ${selectedIds.length} alunn${selectedIds.length === 1 ? "o" : "i"}!`;
+      } catch (e) {
+        st.innerText = "❌ Errore: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* Modale Scheda Alunno dentro Prospetto */
+    function getSelectedModalProfilo() {
+      const checked = document.querySelector('input[name="sm-profilo"]:checked');
+      return checked ? checked.value : "nessuno";
+    }
+
+    function toggleModalObiettivo104(scelta) {
+      if (getSelectedModalProfilo() !== "104") {
+        document.getElementById("sm-obj-minimi").checked = false;
+        document.getElementById("sm-obj-diff").checked = false;
+        return;
+      }
+      const minEl = document.getElementById("sm-obj-minimi");
+      const diffEl = document.getElementById("sm-obj-diff");
+      if (scelta === "minimi" && minEl.checked) diffEl.checked = false;
+      else if (scelta === "differenziati" && diffEl.checked) minEl.checked = false;
+    }
+
+    function syncSchedaModalCoerenza() {
+      const profilo = getSelectedModalProfilo();
+      const isDsa = profilo === "dsa";
+      const is104 = profilo === "104";
+
+      const dsaBox = document.getElementById("sm-dsa-box");
+      dsaBox.classList.toggle("disabled-box", !isDsa);
+      ["sm-dsa-dislessia", "sm-dsa-disortografia", "sm-dsa-disgrafia", "sm-dsa-discalculia"].forEach(id => {
+        const cb = document.getElementById(id);
+        const lbl = document.getElementById("sm-lbl-" + id.replace("sm-", ""));
+        if (!isDsa) cb.checked = false;
+        cb.disabled = !isDsa;
+        if (lbl) lbl.classList.toggle("disabled-item", !isDsa);
+      });
+
+      const objBox = document.getElementById("sm-obiettivi-box");
+      const objNote = document.getElementById("sm-obiettivi-note");
+      const minEl = document.getElementById("sm-obj-minimi");
+      const diffEl = document.getElementById("sm-obj-diff");
+      const lblMin = document.getElementById("sm-lbl-obj-minimi");
+      const lblDiff = document.getElementById("sm-lbl-obj-diff");
+
+      if (!is104) {
+        minEl.checked = false;
+        diffEl.checked = false;
+      }
+      minEl.disabled = !is104;
+      diffEl.disabled = !is104;
+      objBox.classList.toggle("disabled-box", !is104);
+      lblMin.classList.toggle("disabled-item", !is104);
+      lblDiff.classList.toggle("disabled-item", !is104);
+
+      if (is104) {
+        objNote.innerText = "Seleziona un solo flag tra obiettivi minimi e obiettivi differenziati (PEI).";
+      } else if (isDsa || profilo === "bes") {
+        objNote.innerText = "Percorso su PDP: i flag obiettivi minimi/differenziati del PEI 104 non si applicano.";
+      } else {
+        objNote.innerText = "Nessun profilo di supporto attivo.";
+      }
+    }
+
+    function openSchedaModal(preselectedAlunnoId = null) {
+      if (!ultimoProspettoData || !ultimoProspettoData.iscr || ultimoProspettoData.iscr.length === 0) {
+        alert("Seleziona prima una classe nel Prospetto.");
+        return;
+      }
+      const { cl, iscr } = ultimoProspettoData;
+      document.getElementById("sm-title").innerText = `Scheda Alunno — ${cl}`;
+      document.getElementById("sm-sub").innerText = "Modifica dati, flag supporto o esporta il fascicolo singolo";
+      document.getElementById("sm-status").innerText = "";
+
+      const sel = document.getElementById("sm-alunno-select");
+      sel.innerHTML = iscr.map(i => {
+        const b = getAlunnoBadgeInfo(i.alunni);
+        const tag = b ? ` [${b.shortText}]` : "";
+        return `<option value="${i.alunni.id}">${i.alunni.nome_cognome}${tag}</option>`;
+      }).join("");
+
+      if (preselectedAlunnoId && iscr.some(i => String(i.alunni.id) === String(preselectedAlunnoId))) {
+        sel.value = String(preselectedAlunnoId);
+      } else {
+        sel.value = String(isc[0].alunni.id);
+      }
+
+      populateSchedaModalForm();
+      document.getElementById("scheda-modal").classList.remove("hidden");
+    }
+
+    function closeSchedaModal() {
+      document.getElementById("scheda-modal").classList.add("hidden");
+    }
+
+    function populateSchedaModalForm() {
+      const alunnoId = document.getElementById("sm-alunno-select").value;
+      document.getElementById("sm-status").innerText = "";
+      if (!ultimoProspettoData) return;
+
+      const found = ultimoProspettoData.iscr.find(i => String(i.alunni.id) === String(alunnoId));
+      const al = found ? found.alunni : normalizeAlunnoRecord({});
+
+      document.getElementById("sm-nome-cognome").value = al.nome_cognome || "";
+
+      const targetProfilo = al.profilo_tipo || "nessuno";
+      const radio = document.querySelector(`input[name="sm-profilo"][value="${targetProfilo}"]`);
+      if (radio) radio.checked = true;
+
+      document.getElementById("sm-dsa-dislessia").checked = Boolean(al.dsa_dislessia);
+      document.getElementById("sm-dsa-disortografia").checked = Boolean(al.dsa_disortografia);
+      document.getElementById("sm-dsa-disgrafia").checked = Boolean(al.dsa_disgrafia);
+      document.getElementById("sm-dsa-discalculia").checked = Boolean(al.dsa_discalculia);
+
+      document.getElementById("sm-obj-minimi").checked = al.tipo_obiettivi === "minimi";
+      document.getElementById("sm-obj-diff").checked = al.tipo_obiettivi === "differenziati";
+      document.getElementById("sm-note").value = al.note_supporto || "";
+
+      syncSchedaModalCoerenza();
+    }
+
+    async function saveSchedaModal() {
+      const alunnoId = document.getElementById("sm-alunno-select").value;
+      const nomeCognome = document.getElementById("sm-nome-cognome").value.trim();
+      const st = document.getElementById("sm-status");
+      const btn = document.getElementById("sm-save-btn");
+
+      if (!alunnoId || !ultimoProspettoData) return;
+      if (!nomeCognome) {
+        alert("Inserisci il nome e cognome dell'alunno.");
+        return;
+      }
+
+      const profilo = getSelectedModalProfilo();
+      const isDsa = profilo === "dsa";
+      const is104 = profilo === "104";
+
+      const payload = {
+        nome_cognome: nomeCognome,
+        profilo_tipo: profilo,
+        dsa_dislessia: isDsa && document.getElementById("sm-dsa-dislessia").checked,
+        dsa_disortografia: isDsa && document.getElementById("sm-dsa-disortografia").checked,
+        dsa_disgrafia: isDsa && document.getElementById("sm-dsa-disgrafia").checked,
+        dsa_discalculia: isDsa && document.getElementById("sm-dsa-discalculia").checked,
+        tipo_obiettivi: is104
+          ? (document.getElementById("sm-obj-diff").checked
+              ? "differenziati"
+              : (document.getElementById("sm-obj-minimi").checked ? "minimi" : null))
+          : null,
+        note_supporto: document.getElementById("sm-note").value.trim() || null
+      };
+
+      btn.disabled = true;
+      st.innerText = "⏳ Salvataggio...";
+      try {
+        const { error } = await sb
+          .from("alunni")
+          .update(payload)
+          .eq("id", alunnoId);
+        if (error) throw new Error(error.message);
+
+        for (const item of ultimoProspettoData.iscr) {
+          if (String(item.alunni.id) === String(alunnoId)) {
+            item.alunni = {
+              ...item.alunni,
+              ...payload,
+              note_supporto: payload.note_supporto || ""
+            };
+          }
+        }
+
+        const sel = document.getElementById("sm-alunno-select");
+        const updatedItem = ultimoProspettoData.iscr.find(i => String(i.alunni.id) === String(alunnoId));
+        const opt = sel.querySelector(`option[value="${alunnoId}"]`);
+        if (opt && updatedItem) {
+          const b = getAlunnoBadgeInfo(updatedItem.alunni);
+          opt.textContent = `${updatedItem.alunni.nome_cognome}${b ? ` [${b.shortText}]` : ""}`;
+        }
+
+        renderProspettoTable();
+        st.innerText = "✅ Scheda salvata!";
+      } catch (e) {
+        st.innerText = "❌ Errore: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function exportSingoloAlunnoPdf() {
+      if (!ultimoProspettoData) {
+        alert("Seleziona prima una classe nel Prospetto.");
+        return;
+      }
+      const alunnoId = document.getElementById("sm-alunno-select").value;
+      const materiaFilter = document.getElementById("sm-materia-filter").value || "TUTTE";
+      const { cl, annoLabel, iscr, colList, mapReg } = ultimoProspettoData;
+      const iscItem = iscr.find(i => String(i.alunni.id) === String(alunnoId));
+      if (!iscItem) return;
+
+      const al = iscItem.alunni;
+      const badge = getAlunnoBadgeInfo(al);
+      const profiloText = badge ? badge.fullText : "Nessun profilo specifico (ordinario)";
+      const noteText = al.note_supporto ? al.note_supporto : "Nessuna nota particolare registrata.";
+      const materiaLabel = materiaFilter === "TUTTE" ? "Tutte le materie" : materiaFilter;
+
+      const eventiRows = [];
+      const griglieDettaglio = [];
+
+      for (const c of colList) {
+        const materia = c.materia || "—";
+        if (materiaFilter !== "TUTTE" && materia !== materiaFilter) continue;
+
+        const r = mapReg.get(`${iscItem.id}__${c.id}`);
+        if (!r) continue;
+
+        const dataEstesa = c.data_evento || "";
+        const argomento = c.argomento || "—";
+
+        if (r.voto) {
+          const gr = findGrigliaRecord(iscItem.id, c.data_evento, c.materia, c.id, r.griglia_json);
+          const grigliaSintesi = gr && typeof gr.base === "number"
+            ? `Con. ${gr.i1 || "—"} + Ab. ${gr.i2 || "—"} + Comp. ${gr.i3 || "—"} = ${gr.base}/10`
+            : "Voto diretto / nessuna griglia salvata";
+
+          eventiRows.push(`
+            <tr>
+              <td>${dataEstesa}</td>
+              <td>Verifica</td>
+              <td>${materia}</td>
+              <td>${argomento}</td>
+              <td><strong>${r.voto}</strong></td>
+              <td>${grigliaSintesi}</td>
+            </tr>
+          `);
+
+          if (gr && typeof gr.base === "number") {
+            griglieDettaglio.push({
+              data: dataEstesa,
+              materia,
+              argomento,
+              gr
+            });
+          }
+        } else if (r.annotazione_punti !== null) {
+          const pts = Number(r.annotazione_punti);
+          const segno = pts > 0 ? `+${pts}` : `${pts}`;
+          const motivo = c.descrizione_negativa
+            ? c.descrizione_negativa
+            : (pts > 0 ? "Annotazione positiva" : "Annotazione negativa");
+          eventiRows.push(`
+            <tr>
+              <td>${dataEstesa}</td>
+              <td>Annotazione</td>
+              <td>${materia}</td>
+              <td>${motivo}</td>
+              <td><strong>${segno}</strong></td>
+              <td>Incidenza sul voto di periodo</td>
+            </tr>
+          `);
+        }
+      }
+
+      const griglieHtml = griglieDettaglio.length > 0
+        ? `<div class="student-report-box">
+            <h4>Dettaglio Griglie di Valutazione — ${materiaLabel}</h4>
+            <table class="report-tbl">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Materia / Argomento</th>
+                  <th>1. Conoscenze (max 3.0)</th>
+                  <th>2. Abilità (max 5.0)</th>
+                  <th>3. Competenze (max 2.0)</th>
+                  <th>Base / Ann. / Proposta / Finale</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${griglieDettaglio.map(item => {
+                  const g = item.gr;
+                  const d1 = g.i1 && RUBRICA_DESCRIZIONI.ind1[g.i1] ? ` — ${RUBRICA_DESCRIZIONI.ind1[g.i1]}` : "";
+                  const d2 = g.i2 && RUBRICA_DESCRIZIONI.ind2[g.i2] ? ` — ${RUBRICA_DESCRIZIONI.ind2[g.i2]}` : "";
+                  const d3 = g.i3 && RUBRICA_DESCRIZIONI.ind3[g.i3] ? ` — ${RUBRICA_DESCRIZIONI.ind3[g.i3]}` : "";
+                  return `
+                    <tr>
+                      <td>${item.data}</td>
+                      <td><strong>${item.materia}</strong>${item.argomento && item.argomento !== "—" ? `<br>${item.argomento}` : ""}</td>
+                      <td><strong>${g.i1 || "—"}</strong>${d1}</td>
+                      <td><strong>${g.i2 || "—"}</strong>${d2}</td>
+                      <td><strong>${g.i3 || "—"}</strong>${d3}</td>
+                      <td>Base: <strong>${g.base}</strong><br>Ann.: <strong>${formatSignedNumber(g.annotazioniPeriodo || 0)}</strong><br>Prop.: <strong>${g.proposta || "—"}</strong><br>Finale: <strong>${g.votoFinale || "—"}</strong></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>`
+        : `<div class="student-report-box">
+            <h4>Dettaglio Griglie di Valutazione — ${materiaLabel}</h4>
+            <div>Nessuna griglia analitica registrata per il filtro selezionato.</div>
+          </div>`;
+
+      const printArea = document.getElementById("print-area");
+      printArea.innerHTML = `
+        <div class="print-page student-report">
+          <div class="print-header">
+            <div class="print-title">SchoolManager — Fascicolo Valutazioni Alunno (Accesso agli Atti)</div>
+            <div class="print-meta">A.S. ${annoLabel} • Classe ${cl} • Materia: ${materiaLabel} • Generato il ${new Date().toLocaleDateString("it-IT")}</div>
+          </div>
+
+          <div class="student-report-box">
+            <h4>Dati Alunno e Supporto</h4>
+            <div><strong>Alunno:</strong> ${al.nome_cognome} &nbsp;|&nbsp; <strong>Classe:</strong> ${cl} &nbsp;|&nbsp; <strong>Anno Scolastico:</strong> ${annoLabel} &nbsp;|&nbsp; <strong>Filtro Materia:</strong> ${materiaLabel}</div>
+            <div style="margin-top:4px;"><strong>Profilo:</strong> ${profiloText}</div>
+            <div style="margin-top:4px;"><strong>Note / Misure:</strong> ${noteText}</div>
+          </div>
+
+          <div class="student-report-box">
+            <h4>Storico Verifiche e Annotazioni — ${materiaLabel}</h4>
+            <table class="report-tbl">
+              <thead>
+                <tr>
+                  <th style="width:12%;">Data</th>
+                  <th style="width:13%;">Tipologia</th>
+                  <th style="width:14%;">Materia</th>
+                  <th style="width:23%;">Argomento / Motivazione</th>
+                  <th style="width:12%;">Esito</th>
+                  <th style="width:26%;">Riferimento Griglia / Note</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${eventiRows.length > 0
+                  ? eventiRows.join("")
+                  : `<tr><td colspan="6">Nessuna registrazione presente per l'alunno (${materiaLabel}) nella classe ${cl}.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+
+          ${griglieHtml}
+        </div>
+      `;
+
+      window.print();
+    }
+
+    async function addAlunniBatch() {
+      const cl = document.getElementById("c-classe").value;
+      const raw = document.getElementById("c-nomi").value;
+      const st = document.getElementById("c-status");
+      const btn = document.getElementById("c-add-btn");
+
+      const nomi = raw.split(/\r?\n/).map(n => n.trim()).filter(Boolean);
+      if (!cl || nomi.length === 0) {
+        alert("Seleziona la classe e inserisci almeno un nome.");
+        return;
+      }
+
+      btn.disabled = true;
+      st.innerText = "⏳ Inserimento alunni...";
+      try {
+        const classeAnnoId = await getClasseAnnoId(cl);
+        const { data: inseriti, error: errAl } = await sb
+          .from("alunni")
+          .insert(nomi.map(nome_cognome => ({ nome_cognome })))
+          .select("id");
+        if (errAl) throw new Error(errAl.message);
+
+        const iscrizioni = (inseriti || []).map(a => ({
+          alunno_id: a.id,
+          classe_anno_id: classeAnnoId,
+          stato: "attivo"
+        }));
+        const { error: errIsc } = await sb.from("iscrizioni").insert(iscrizioni);
+        if (errIsc) throw new Error(errIsc.message);
+
+        document.getElementById("c-nomi").value = "";
+        st.innerText = `✅ Aggiunti ${iscrizioni.length} alunni in ${cl}.`;
+      } catch (e) {
+        st.innerText = "❌ Errore: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function avanzaAnno() {
+      if (!document.getElementById("c-unlock-anno").checked) {
+        alert("Sblocca prima la sezione di fine anno con l'apposita spunta.");
+        return;
+      }
+
+      const nuovaEtichetta = document.getElementById("c-nuovo-anno").value.trim();
+      const st = document.getElementById("c-status");
+      const btn = document.getElementById("c-avanza-btn");
+
+      if (!nuovaEtichetta) {
+        alert("Inserisci l'etichetta del nuovo anno scolastico (es. 2027-2028).");
+        return;
+      }
+
+      const annoAttuale = await getAnnoAttivo(true);
+      const ok1 = confirm(`Confermi lo scorrimento dall'anno ${annoAttuale.etichetta} al nuovo anno ${nuovaEtichetta}?`);
+      if (!ok1) return;
+      const ok2 = confirm(`Ultima conferma: questa operazione chiude/archivia l'anno ${annoAttuale.etichetta} e promuove le classi al ${nuovaEtichetta}. Procedere?`);
+      if (!ok2) return;
+
+      btn.disabled = true;
+      st.innerText = "⏳ Scorrimento anno in corso...";
+      try {
+        const { error } = await sb.rpc("avanza_anno_scolastico", {
+          p_anno_corrente_id: annoAttuale.id,
+          p_nuovo_anno_etichetta: nuovaEtichetta
+        });
+        if (error) throw new Error(error.message);
+
+        annoAttivoCache = null;
+        resetAnnoDangerLock();
+        await refreshAnnoBox();
+        st.innerText = `✅ Anno aggiornato a ${nuovaEtichetta}!`;
+      } catch (e) {
+        st.innerText = "❌ Errore: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function getAnnotazioniPeriodoDettaglio(iscId, materia, dataEvento) {
+      if (!materia || !dataEvento) return { totale: 0, items: [] };
+
+      const verPrecedenti = verificaColsCache
+        .filter(c => {
+          if (c.tipo !== "verifica" || c.materia !== materia) return false;
+          if (activeVerificaColId && String(c.id) === String(activeVerificaColId)) return false;
+          return c.data_evento <= dataEvento;
+        })
+        .sort((a, b) => {
+          if (a.data_evento !== b.data_evento) return b.data_evento.localeCompare(a.data_evento);
+          return (b.creato_il || "").localeCompare(a.creato_il || "");
+        });
+
+      const ultimaVer = verPrecedenti[0] || null;
+      const sogliaData = ultimaVer ? ultimaVer.data_evento : null;
+      const sogliaCreato = ultimaVer ? (ultimaVer.creato_il || "") : "";
+
+      const colMap = new Map();
+      for (const c of verificaColsCache) {
+        if (c.tipo !== "annotazione" || c.materia !== materia) continue;
+        if (c.data_evento > dataEvento) continue;
+        if (sogliaData) {
+          if (c.data_evento < sogliaData) continue;
+          if (c.data_evento === sogliaData && (c.creato_il || "") <= sogliaCreato) continue;
+        }
+        colMap.set(String(c.id), c);
+      }
+
+      if (colMap.size === 0) return { totale: 0, items: [] };
+
+      let somma = 0;
+      const items = [];
+      for (const r of verificaRegsCache) {
+        if (r.iscrizione_id === iscId && colMap.has(String(r.colonna_id)) && r.annotazione_punti !== null) {
+          const col = colMap.get(String(r.colonna_id));
+          const pts = Number(r.annotazione_punti);
+          somma += pts;
+          const segno = pts > 0 ? `+${pts}` : `${pts}`;
+          const motivo = col.descrizione_negativa ? col.descrizione_negativa : (pts > 0 ? "Positiva" : "Senza motivazione");
+          items.push({
+            data: formatDataShort(col.data_evento),
+            segno,
+            motivo,
+            isPos: pts > 0
+          });
+        }
+      }
+
+      return {
+        totale: Math.round(somma * 100) / 100,
+        items
+      };
+    }
+
+    function roundToQuarter(val) {
+      return Math.round(val * 4) / 4;
+    }
+
+    function formatSignedNumber(num) {
+      const rounded = Math.round(num * 100) / 100;
+      if (rounded > 0) return `+${rounded}`;
+      return String(rounded);
+    }
+
+    function showNuvola(el, iscId) {
+      const materia = document.getElementById("v-materia").value;
+      const dataEvento = document.getElementById("v-data").value;
+      const det = getAnnotazioniPeriodoDettaglio(iscId, materia, dataEvento);
+      const box = document.getElementById("nuvola-tooltip");
+
+      let html = `<div style="font-weight:700;margin-bottom:4px;color:var(--warning);">Annotazioni ${materia} nel periodo</div>`;
+      if (det.items.length === 0) {
+        html += `<div style="color:var(--muted);">Nessuna annotazione maturata fino a ${formatDataShort(dataEvento) || "data"}.</div>`;
+      } else {
+        html += det.items.map(it => {
+          const col = it.isPos ? "var(--pos)" : "var(--neg)";
+          return `<div class="nuvola-item"><span style="color:${col};font-weight:700;">${it.segno}</span> (${it.data}) — ${it.motivo}</div>`;
+        }).join("");
+      }
+
+      box.innerHTML = html;
+      box.classList.add("visible");
+
+      const rect = el.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - box.offsetHeight - 10, rect.bottom + 6);
+      const left = Math.min(window.innerWidth - box.offsetWidth - 10, Math.max(10, rect.left));
+      box.style.top = `${Math.max(10, top)}px`;
+      box.style.left = `${left}px`;
+    }
+
+    function showNuvolaSupporto(el, alunno) {
+      const badge = getAlunnoBadgeInfo(alunno);
+      if (!badge && !alunno.note_supporto) return;
+      const box = document.getElementById("nuvola-tooltip");
+      let html = `<div style="font-weight:700;margin-bottom:4px;color:var(--warning);">${alunno.nome_cognome}</div>`;
+      if (badge) {
+        html += `<div class="nuvola-item"><strong>${badge.fullText}</strong></div>`;
+      }
+      if (alunno.note_supporto) {
+        html += `<div class="nuvola-item">${alunno.note_supporto}</div>`;
+      }
+      box.innerHTML = html;
+      box.classList.add("visible");
+
+      const rect = el.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - box.offsetHeight - 10, rect.bottom + 6);
+      const left = Math.min(window.innerWidth - box.offsetWidth - 10, Math.max(10, rect.left));
+      box.style.top = `${Math.max(10, top)}px`;
+      box.style.left = `${left}px`;
+    }
+
+    function showNuvolaGrigliaProspetto(el, iscId, colId, dataEvento, materia) {
+      const reg = ultimoProspettoData && ultimoProspettoData.mapReg
+        ? ultimoProspettoData.mapReg.get(`${iscId}__${colId}`)
+        : null;
+      const gr = findGrigliaRecord(iscId, dataEvento, materia, colId, reg ? reg.griglia_json : null);
+      if (!gr || typeof gr.base !== "number") return;
+      const box = document.getElementById("nuvola-tooltip");
+      box.innerHTML = `
+        <div style="font-weight:700;margin-bottom:4px;color:var(--pos);">Griglia Valutazione (${materia || "Lab"})</div>
+        <div class="nuvola-item">1. Conoscenze: <strong>${gr.i1 || "—"}</strong> / 3.0</div>
+        <div class="nuvola-item">2. Abilità: <strong>${gr.i2 || "—"}</strong> / 5.0</div>
+        <div class="nuvola-item">3. Competenze: <strong>${gr.i3 || "—"}</strong> / 2.0</div>
+        <div class="nuvola-item">Base: <strong>${gr.base}</strong> • Ann.: <strong>${formatSignedNumber(gr.annotazioniPeriodo || 0)}</strong></div>
+        <div class="nuvola-item">Proposta: <strong>${gr.proposta || "—"}</strong> • Finale: <strong>${gr.votoFinale || "—"}</strong></div>
+      `;
+      box.classList.add("visible");
+
+      const rect = el.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - box.offsetHeight - 10, rect.bottom + 6);
+      const left = Math.min(window.innerWidth - box.offsetWidth - 10, Math.max(10, rect.left));
+      box.style.top = `${Math.max(10, top)}px`;
+      box.style.left = `${left}px`;
+    }
+
+    function hideNuvola() {
+      const box = document.getElementById("nuvola-tooltip");
+      if (box) box.classList.remove("visible");
+    }
+
+    function recalcRowVoto(tr) {
+      const iscId = tr.getAttribute("data-isc-id");
+      const materia = document.getElementById("v-materia").value;
+      const dataEvento = document.getElementById("v-data").value;
+      const det = getAnnotazioniPeriodoDettaglio(iscId, materia, dataEvento);
+      const ptsAnn = det.totale;
+
+      const annBadge = tr.querySelector(".v-ann-pts");
+      if (annBadge) {
+        if (ptsAnn > 0) {
+          annBadge.innerHTML = `<span style="color:var(--pos);font-weight:700;">${formatSignedNumber(ptsAnn)}</span>`;
+        } else if (ptsAnn < 0) {
+          annBadge.innerHTML = `<span style="color:var(--neg);font-weight:700;">${formatSignedNumber(ptsAnn)}</span>`;
+        } else {
+          annBadge.innerHTML = `<span style="color:var(--muted);">0</span>`;
+        }
+      }
+
+      const griglia = grigliaPerAlunno.get(iscId);
+      const propEl = tr.querySelector(".v-proposta");
+      const votoSelect = tr.querySelector(".v-voto-select");
+
+      if (griglia && typeof griglia.base === "number") {
+        const finaleNum = roundToQuarter(griglia.base + ptsAnn);
+        const propostaLabel = formatVotoMastercom(finaleNum);
+        griglia.annotazioniPeriodo = ptsAnn;
+        griglia.proposta = propostaLabel;
+        if (propEl) {
+          propEl.innerHTML = `<span class="proposta-badge">${propostaLabel}</span>`;
+        }
+        if (votoSelect) {
+          votoSelect.value = propostaLabel;
+        }
+      } else if (propEl) {
+        propEl.innerHTML = `<span style="color:var(--muted);">—</span>`;
+      }
+    }
+
+    function recalcAllVerificaRows() {
+      document.querySelectorAll("#v-tbody tr").forEach(tr => recalcRowVoto(tr));
+    }
+
+    function syncIndicatoreDesc(key, val, descId) {
+      const box = document.getElementById(descId);
+      const text = val && RUBRICA_DESCRIZIONI[key] ? RUBRICA_DESCRIZIONI[key][val] : "";
+      if (!text) {
+        box.classList.add("hidden");
+        box.innerText = "";
+        return;
+      }
+      box.innerText = text;
+      box.classList.remove("hidden");
+    }
+
+    function openGrigliaModal(iscId, nomeAlunno) {
+      activeModalIscId = iscId;
+      activeModalNome = nomeAlunno;
+      const mat = document.getElementById("v-materia").value;
+      const dt = document.getElementById("v-data").value;
+
+      let current = grigliaPerAlunno.get(iscId);
+      if (!current) {
+        const regDb = activeVerificaColId
+          ? verificaRegsCache.find(r => String(r.colonna_id) === String(activeVerificaColId) && String(r.iscrizione_id) === String(iscId))
+          : null;
+        const stored = findGrigliaRecord(iscId, dt, mat, activeVerificaColId, regDb ? regDb.griglia_json : null);
+        if (stored && typeof stored.base === "number") {
+          current = {
+            i1: stored.i1 || "",
+            i2: stored.i2 || "",
+            i3: stored.i3 || "",
+            base: stored.base,
+            annotazioniPeriodo: stored.annotazioniPeriodo || 0,
+            proposta: stored.proposta || ""
+          };
+          grigliaPerAlunno.set(iscId, current);
+        } else {
+          current = { i1: "", i2: "", i3: "", base: null };
+        }
+      }
+
+      document.getElementById("gm-title").innerText = `Griglia Lab — ${nomeAlunno}`;
+      document.getElementById("gm-sub").innerText = `Materia: ${mat} • Data verifica: ${dt || "-"}`;
+
+      document.getElementById("gm-ind1").value = current.i1 || "";
+      document.getElementById("gm-ind2").value = current.i2 || "";
+      document.getElementById("gm-ind3").value = current.i3 || "";
+
+      updateModalPreview();
+      document.getElementById("griglia-modal").classList.remove("hidden");
+    }
+
+    function closeGrigliaModal() {
+      document.getElementById("griglia-modal").classList.add("hidden");
+      activeModalIscId = null;
+    }
+
+    function updateModalPreview() {
+      const s1 = document.getElementById("gm-ind1").value;
+      const s2 = document.getElementById("gm-ind2").value;
+      const s3 = document.getElementById("gm-ind3").value;
+
+      syncIndicatoreDesc("ind1", s1, "gm-desc1");
+      syncIndicatoreDesc("ind2", s2, "gm-desc2");
+      syncIndicatoreDesc("ind3", s3, "gm-desc3");
+
+      const v1 = parseFloat(s1) || 0;
+      const v2 = parseFloat(s2) || 0;
+      const v3 = parseFloat(s3) || 0;
+      const base = Math.round((v1 + v2 + v3) * 100) / 100;
+
+      const materia = document.getElementById("v-materia").value;
+      const dataEvento = document.getElementById("v-data").value;
+      const det = activeModalIscId ? getAnnotazioniPeriodoDettaglio(activeModalIscId, materia, dataEvento) : { totale: 0 };
+      const ptsAnn = det.totale;
+      const finaleNum = roundToQuarter(base + ptsAnn);
+      const propostaLabel = formatVotoMastercom(finaleNum);
+
+      document.getElementById("gm-preview").innerHTML = `
+        <div>Base griglia (Con. + Ab. + Comp.): <strong>${base}/10</strong></div>
+        <div>Annotazioni periodo: <strong>${formatSignedNumber(ptsAnn)}</strong></div>
+        <div>Proposta voto: <strong style="color:var(--pos);font-size:15px;">${propostaLabel}</strong></div>
+      `;
+    }
+
+    function applyGrigliaModal() {
+      if (!activeModalIscId) return;
+      const s1 = document.getElementById("gm-ind1").value;
+      const s2 = document.getElementById("gm-ind2").value;
+      const s3 = document.getElementById("gm-ind3").value;
+      const base = Math.round(((parseFloat(s1) || 0) + (parseFloat(s2) || 0) + (parseFloat(s3) || 0)) * 100) / 100;
+
+      const materia = document.getElementById("v-materia").value;
+      const dataEvento = document.getElementById("v-data").value;
+      const argomento = document.getElementById("v-argomento").value.trim();
+      const det = getAnnotazioniPeriodoDettaglio(activeModalIscId, materia, dataEvento);
+      const propostaLabel = formatVotoMastercom(roundToQuarter(base + det.totale));
+
+      const record = {
+        i1: s1,
+        i2: s2,
+        i3: s3,
+        base,
+        annotazioniPeriodo: det.totale,
+        proposta: propostaLabel,
+        votoFinale: propostaLabel,
+        argomento
+      };
+
+      grigliaPerAlunno.set(activeModalIscId, record);
+      saveGrigliaRecordToStore(activeModalIscId, dataEvento, materia, record, activeVerificaColId);
+
+      const tr = document.querySelector(`#v-tbody tr[data-isc-id="${activeModalIscId}"]`);
+      if (tr) {
+        const btn = tr.querySelector(".grid-open-btn");
+        if (btn) {
+          btn.innerText = `📋 ${base}`;
+          btn.classList.add("has-grid");
+        }
+        recalcRowVoto(tr);
+      }
+      closeGrigliaModal();
+    }
+
+    function startNewVerificaInDate() {
+      activeVerificaColId = null;
+      document.getElementById("v-existing-select").value = "";
+      document.getElementById("v-argomento").value = "";
+      document.querySelectorAll("#v-tbody tr").forEach(tr => {
+        tr.querySelector(".v-voto-select").value = "";
+      });
+      grigliaPerAlunno.clear();
+      document.querySelectorAll(".grid-open-btn").forEach(b => {
+        b.innerText = "📋 Griglia";
+        b.classList.remove("has-grid");
+      });
+      recalcAllVerificaRows();
+    }
+
+    function applyExistingVerificaSelection() {
+      const selVal = document.getElementById("v-existing-select").value;
+      if (!selVal) {
+        startNewVerificaInDate();
+        return;
+      }
+      const ver = verificheInDataCache.find(v => String(v.id) === String(selVal));
+      if (!ver) return;
+
+      activeVerificaColId = ver.id;
+      if (ver.materia) document.getElementById("v-materia").value = ver.materia;
+      document.getElementById("v-argomento").value = ver.argomento || "";
+
+      const regByIsc = new Map();
+      for (const r of verificaRegsCache) {
+        if (String(r.colonna_id) === String(ver.id)) {
+          regByIsc.set(String(r.iscrizione_id), r);
+        }
+      }
+
+      grigliaPerAlunno.clear();
+      const materiaCorrente = document.getElementById("v-materia").value;
+
+      document.querySelectorAll("#v-tbody tr").forEach(tr => {
+        const iscId = tr.getAttribute("data-isc-id");
+        const votoSelect = tr.querySelector(".v-voto-select");
+        const reg = regByIsc.get(String(iscId));
+        votoSelect.value = reg && reg.voto ? reg.voto : "";
+
+        const stored = findGrigliaRecord(iscId, ver.data_evento, materiaCorrente, ver.id, reg ? reg.griglia_json : null);
+        const btn = tr.querySelector(".grid-open-btn");
+        if (stored && typeof stored.base === "number") {
+          grigliaPerAlunno.set(iscId, stored);
+          if (btn) {
+            btn.innerText = `📋 ${stored.base}`;
+            btn.classList.add("has-grid");
+          }
+        } else if (btn) {
+          btn.innerText = "📋 Griglia";
+          btn.classList.remove("has-grid");
+        }
+      });
+
+      recalcAllVerificaRows();
+    }
+
+    async function loadVerificaGrid() {
+      hideNuvola();
+      const cl = document.getElementById("v-classe").value;
+      const dataEvento = document.getElementById("v-data").value;
+      const wrap = document.getElementById("v-grid-wrap");
+      const btn = document.getElementById("v-btn");
+      const bar = document.getElementById("v-existing-bar");
+      const st = document.getElementById("v-status");
+
+      if (!cl) {
+        wrap.classList.add("hidden");
+        btn.classList.add("hidden");
+        bar.classList.add("hidden");
+        activeVerificaColId = null;
+        return;
+      }
+
+      st.innerText = "⏳ Caricamento griglia e verifiche in data...";
+      try {
+        const classeAnnoId = await getClasseAnnoId(cl);
+        const iscr = await getIscrizioniClasse(classeAnnoId);
+
+        const { data: cols, error: colErr } = await sb
+          .from("colonne_evento")
+          .select("id, data_evento, tipo, materia, argomento, verso_annotazione, descrizione_negativa, creato_il")
+          .eq("classe_anno_id", classeAnnoId)
+          .order("data_evento", { ascending: true })
+          .order("creato_il", { ascending: true });
+        if (colErr) throw new Error(colErr.message);
+
+        verificaColsCache = cols || [];
+        const colIds = verificaColsCache.map(c => c.id);
+        if (colIds.length > 0) {
+          const { data: regs, error: regErr } = await sb
+            .from("registrazioni")
+            .select("id, iscrizione_id, colonna_id, voto, annotazione_punti, griglia_json")
+            .in("colonna_id", colIds);
+          if (regErr) throw new Error(regErr.message);
+          verificaRegsCache = regs || [];
+        } else {
+          verificaRegsCache = [];
+        }
+
+        grigliaPerAlunno.clear();
+
+        document.getElementById("v-tbody").innerHTML = iscr.map(i => {
+          const safeNome = i.alunni.nome_cognome.replace(/'/g, "\\'");
+          const badgeHtml = buildAlunnoBadgeHtml(i.alunni);
+          const hasSupport = Boolean(getAlunnoBadgeInfo(i.alunni) || i.alunni.note_supporto);
+          const supportEvents = hasSupport
+            ? `style="cursor:help;" onmouseenter='showNuvolaSupporto(this, ${JSON.stringify(i.alunni).replace(/'/g, "&#39;")})' onmouseleave="hideNuvola()" onclick='showNuvolaSupporto(this, ${JSON.stringify(i.alunni).replace(/'/g, "&#39;")})'`
+            : "";
+          return `
+            <tr data-isc-id="${i.id}">
+              <td ${supportEvents}><strong>${i.alunni.nome_cognome}</strong>${badgeHtml}</td>
+              <td><button type="button" class="grid-open-btn" onclick="openGrigliaModal('${i.id}', '${safeNome}')">📋 Griglia</button></td>
+              <td class="v-ann-pts nuvola-cell" onmouseenter="showNuvola(this, '${i.id}')" onmouseleave="hideNuvola()" onclick="showNuvola(this, '${i.id}')">0</td>
+              <td class="v-proposta"><span style="color:var(--muted);">—</span></td>
+              <td>
+                <select class="cell-inp v-voto-select">
+                  ${MASTERCOM_OPTIONS_HTML}
+                </select>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        verificheInDataCache = dataEvento
+          ? verificaColsCache.filter(c => c.tipo === "verifica" && c.data_evento === dataEvento)
+          : [];
+
+        const selExisting = document.getElementById("v-existing-select");
+        if (verificheInDataCache.length > 0) {
+          selExisting.innerHTML =
+            '<option value="">-- Nuova verifica --</option>' +
+            verificheInDataCache.map(v => {
+              const labelArg = v.argomento ? ` — ${v.argomento}` : "";
+              return `<option value="${v.id}">${v.materia || "Verifica"}${labelArg}</option>`;
+            }).join("");
+          bar.classList.remove("hidden");
+
+          const targetId = activeVerificaColId && verificheInDataCache.some(v => String(v.id) === String(activeVerificaColId))
+            ? activeVerificaColId
+            : verificheInDataCache[0].id;
+          selExisting.value = targetId;
+          applyExistingVerificaSelection();
+        } else {
+          bar.classList.add("hidden");
+          activeVerificaColId = null;
+          recalcAllVerificaRows();
+        }
+
+        wrap.classList.remove("hidden");
+        btn.classList.remove("hidden");
+        st.innerText = "";
+      } catch (e) {
+        st.innerText = "❌ " + e.message;
+      }
+    }
+
+    async function saveVerificaGrid() {
+      const cl = document.getElementById("v-classe").value;
+      const dataEvento = document.getElementById("v-data").value;
+      const materia = document.getElementById("v-materia").value;
+      const argomento = document.getElementById("v-argomento").value.trim() || null;
+      const st = document.getElementById("v-status");
+      const btn = document.getElementById("v-btn");
+
+      if (!cl || !dataEvento) {
+        alert("Seleziona classe e data.");
+        return;
+      }
+
+      const rows = Array.from(document.querySelectorAll("#v-tbody tr"));
+      const daSalvare = [];
+
+      for (const tr of rows) {
+        const iscId = tr.getAttribute("data-isc-id");
+        const voto = tr.querySelector(".v-voto-select").value.trim();
+        if (!voto) continue;
+        const gr = grigliaPerAlunno.get(iscId) || findGrigliaRecord(iscId, dataEvento, materia, activeVerificaColId);
+        const grigliaJson = gr && typeof gr.base === "number"
+          ? normalizeGrigliaPayload({
+              ...gr,
+              iscId,
+              dataEvento,
+              materia,
+              argomento: argomento || "",
+              votoFinale: voto
+            })
+          : null;
+
+        daSalvare.push({
+          iscrizione_id: iscId,
+          voto,
+          griglia_json: grigliaJson
+        });
+      }
+
+      if (daSalvare.length === 0) {
+        alert("Seleziona almeno un voto Mastercom nella griglia.");
+        return;
+      }
+
+      btn.disabled = true;
+      st.innerText = "⏳ Salvataggio verifica...";
+      try {
+        const classeAnnoId = await getClasseAnnoId(cl);
+        let colonnaVerId = activeVerificaColId;
+
+        if (colonnaVerId) {
+          const { error: errUpdCol } = await sb
+            .from("colonne_evento")
+            .update({ materia, argomento })
+            .eq("id", colonnaVerId);
+          if (errUpdCol) throw new Error(errUpdCol.message);
+        } else {
+          const { data: colVer, error: errVer } = await sb
+            .from("colonne_evento")
+            .insert({
+              classe_anno_id: classeAnnoId,
+              data_evento: dataEvento,
+              tipo: "verifica",
+              materia: materia,
+              argomento: argomento,
+              verso_annotazione: null,
+              descrizione_negativa: null
+            })
+            .select("id")
+            .limit(1);
+          if (errVer) throw new Error(errVer.message);
+          if (!colVer || colVer.length === 0) throw new Error("Colonna verifica non creata.");
+          colonnaVerId = colVer[0].id;
+        }
+
+        const regsEsistenti = verificaRegsCache.filter(r => String(r.colonna_id) === String(colonnaVerId));
+        const mapRegEsistente = new Map(regsEsistenti.map(r => [String(r.iscrizione_id), r.id]));
+        const daInserire = [];
+        const daAggiornare = [];
+
+        for (const item of daSalvare) {
+          const regIdEsistente = mapRegEsistente.get(String(item.iscrizione_id));
+          if (regIdEsistente) {
+            daAggiornare.push({
+              id: regIdEsistente,
+              voto: item.voto,
+              annotazione_punti: null,
+              griglia_json: item.griglia_json
+            });
+          } else {
+            daInserire.push({
+              iscrizione_id: item.iscrizione_id,
+              colonna_id: colonnaVerId,
+              voto: item.voto,
+              annotazione_punti: null,
+              griglia_json: item.griglia_json
+            });
+          }
+        }
+
+        if (daInserire.length > 0) {
+          const { error: regErr } = await sb.from("registrazioni").insert(daInserire);
+          if (regErr) throw new Error(regErr.message);
+        }
+
+        for (const upd of daAggiornare) {
+          const { error: updErr } = await sb
+            .from("registrazioni")
+            .update({ voto: upd.voto, annotazione_punti: upd.annotazione_punti, griglia_json: upd.griglia_json })
+            .eq("id", upd.id);
+          if (updErr) throw new Error(updErr.message);
+        }
+
+        for (const item of daSalvare) {
+          if (item.griglia_json) {
+            saveGrigliaRecordToStore(item.iscrizione_id, dataEvento, materia, {
+              ...item.griglia_json,
+              colId: String(colonnaVerId)
+            }, colonnaVerId);
+          }
+        }
+
+        activeVerificaColId = colonnaVerId;
+        st.innerText = `✅ Salvati/aggiornati ${daSalvare.length} voti per ${cl}.`;
+        await loadVerificaGrid();
+      } catch (e) {
+        st.innerText = "❌ Errore: " + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function openVerificaFromProspetto(colId) {
+      if (!ultimoProspettoData) return;
+      const col = ultimoProspettoData.colList.find(c => String(c.id) === String(colId));
+      if (!col) return;
+
+      activeVerificaColId = col.id;
+      document.getElementById("v-classe").value = ultimoProspettoData.cl;
+      setClasseButtonsActive("v-classe-btns", ultimoProspettoData.cl);
+      if (col.data_evento) {
+        document.getElementById("v-data").value = col.data_evento;
+      }
+      if (col.materia) {
+        document.getElementById("v-materia").value = col.materia;
+      }
+
+      showTab("verifica");
+      await loadVerificaGrid();
+    }
+
+    function formatDataShort(isoDate) {
+      if (!isoDate) return "";
+      const [, m, d] = isoDate.split("-");
+      return `${d}/${m}`;
+    }
+
+    function toggleEditMode() {
+      editModeProspetto = !editModeProspetto;
+      const btn = document.getElementById("p-toggle-edit");
+      const pill = document.getElementById("p-mode-pill");
+      if (editModeProspetto) {
+        btn.classList.add("danger-active");
+        btn.innerText = "🔒 Blocca (Sola Lettura)";
+        pill.innerText = "MODIFICA / ELIMINA ATTIVA";
+        pill.style.color = "#ff8a84";
+        pill.style.borderColor = "var(--neg)";
+      } else {
+        btn.classList.remove("danger-active");
+        btn.innerText = "🔓 Attiva Elimina";
+        pill.innerText = "SOLA LETTURA";
+        pill.style.color = "";
+        pill.style.borderColor = "";
+      }
+      renderProspettoTable();
+    }
+
+    async function deleteRegistrazione(regId, nomeAlunno, dataStr) {
+      const ok = confirm(`Confermi l'eliminazione della registrazione di ${nomeAlunno} in data ${dataStr}?`);
+      if (!ok) return;
+      const st = document.getElementById("p-status");
+      st.innerText = "⏳ Eliminazione registrazione...";
+      try {
+        const { error } = await sb.from("registrazioni").delete().eq("id", regId);
+        if (error) throw new Error(error.message);
+        st.innerText = `✅ Registrazione di ${nomeAlunno} (${dataStr}) eliminata.`;
+        await loadProspetto();
+      } catch (e) {
+        st.innerText = "❌ Errore: " + e.message;
+      }
+    }
+
+    async function deleteColonna(colId, dataStr, dettaglioStr) {
+      const label = dettaglioStr ? `${dataStr} (${dettaglioStr})` : dataStr;
+      const ok = confirm(`Confermi l'eliminazione dell'intera colonna ${label} e di tutte le registrazioni collegate?`);
+      if (!ok) return;
+      const st = document.getElementById("p-status");
+      st.innerText = "⏳ Eliminazione colonna...";
+      try {
+        const { error: regErr } = await sb.from("registrazioni").delete().eq("colonna_id", colId);
+        if (regErr) throw new Error(regErr.message);
+
+        const { error: colErr } = await sb.from("colonne_evento").delete().eq("id", colId);
+        if (colErr) throw new Error(colErr.message);
+
+        st.innerText = `✅ Colonna ${label} eliminata.`;
+        await loadProspetto();
+      } catch (e) {
+        st.innerText = "❌ Errore: " + e.message;
+      }
+    }
+
+    function renderProspettoTable() {
+      const table = document.getElementById("p-table");
+      if (!ultimoProspettoData) return;
+      const { iscr, colList, mapReg } = ultimoProspettoData;
+
+      const thead = "<thead><tr><th>Alunno</th>" +
+        colList.map(c => {
+          const dShort = formatDataShort(c.data_evento);
+          const det = c.tipo === "verifica" ? (c.materia || "") : (c.descrizione_negativa || "");
+          const editBtn = c.tipo === "verifica"
+            ? `<button type="button" class="col-edit-btn" title="Modifica verifica" onclick="openVerificaFromProspetto('${c.id}')">✏️</button>`
+            : "";
+          const delBtn = editModeProspetto
+            ? `<button type="button" class="col-del-btn" onclick="deleteColonna('${c.id}', '${dShort}', '${(det || "").replace(/'/g, "\\'")}')">🗑 Colonna</button>`
+            : "";
+          return `<th>${dShort}${editBtn}${delBtn}</th>`;
+        }).join("") +
+        "</tr></thead>";
+
+      const bodyRows = iscr.map(i => {
+        const badgeHtml = buildAlunnoBadgeHtml(i.alunni);
+        const cells = colList.map(c => {
+          const r = mapReg.get(`${i.id}__${c.id}`);
+          if (!r) return "<td></td>";
+
+          const dShort = formatDataShort(c.data_evento);
+          const safeNome = i.alunni.nome_cognome.replace(/'/g, "\\'");
+          const delCellBtn = editModeProspetto && r.id
+            ? `<button type="button" class="cell-del-btn" title="Elimina voce" onclick="deleteRegistrazione('${r.id}', '${safeNome}', '${dShort}')">×</button>`
+            : "";
+
+          if (r.voto) {
+            const gr = findGrigliaRecord(i.id, c.data_evento, c.materia, c.id, r.griglia_json);
+            const gridChip = gr && typeof gr.base === "number"
+              ? `<span class="grid-chip" title="Griglia salvata (${gr.base}/10)" onmouseenter="showNuvolaGrigliaProspetto(this, '${i.id}', '${c.id}', '${c.data_evento || ""}', '${(c.materia || "").replace(/'/g, "\\'")}')" onmouseleave="hideNuvola()" onclick="openVerificaFromProspetto('${c.id}')">📋 ${gr.base}</span>`
+              : "";
+            return `<td><strong>${r.voto}</strong>${gridChip}${delCellBtn}</td>`;
+          }
+          if (r.annotazione_punti !== null) {
+            const isPos = r.annotazione_punti > 0;
+            const cls = isPos ? "color:var(--pos);" : "color:var(--neg);";
+            const testo = c.descrizione_negativa ? c.descrizione_negativa : (isPos ? "+" : "-");
+            return `<td><span style="${cls}font-weight:700;">${testo}</span>${delCellBtn}</td>`;
+          }
+          return "<td></td>";
+        }).join("");
+        return `<tr><td><strong class="alunno-name-link" title="Apri scheda alunno" onclick="openSchedaModal('${i.alunni.id}')">${i.alunni.nome_cognome}</strong>${badgeHtml}</td>${cells}</tr>`;
+      }).join("");
+
+      const footerCells = colList.map(c => `<td>${c.materia || ""}</td>`).join("");
+      const footerRow = `<tr class="footer-row"><td>Dettaglio</td>${footerCells}</tr>`;
+
+      table.innerHTML = thead + "<tbody>" + bodyRows + footerRow + "</tbody>";
+    }
+
+    function exportProspettoPdf() {
+      if (!ultimoProspettoData) {
+        alert("Seleziona prima una classe nel Prospetto.");
+        return;
+      }
+      const { cl, annoLabel, iscr, colList, mapReg } = ultimoProspettoData;
+      const printArea = document.getElementById("print-area");
+
+      const colsPerPage = 10;
+      const colChunks = [];
+      if (colList.length === 0) {
+        colChunks.push([]);
+      } else {
+        for (let idx = 0; idx < colList.length; idx += colsPerPage) {
+          colChunks.push(colList.slice(idx, idx + colsPerPage));
+        }
+      }
+
+      const rowsPerPage = 24;
+      const rowChunks = [];
+      for (let idx = 0; idx < iscr.length; idx += rowsPerPage) {
+        rowChunks.push(iscr.slice(idx, idx + rowsPerPage));
+      }
+      if (rowChunks.length === 0) rowChunks.push([]);
+
+      const pagesHtml = [];
+      let pageNum = 0;
+      const totalPages = colChunks.length * rowChunks.length;
+
+      for (let cIdx = 0; cIdx < colChunks.length; cIdx++) {
+        const colsSlice = colChunks[cIdx];
+        for (let rIdx = 0; rIdx < rowChunks.length; rIdx++) {
+          pageNum++;
+          const rowsSlice = rowChunks[rIdx];
+
+          const thHtml = "<tr><th style='width:24%;'>Alunno</th>" +
+            colsSlice.map(c => `<th>${formatDataShort(c.data_evento)}</th>`).join("") +
+            "</tr>";
+
+          const trHtml = rowsSlice.map(i => {
+            const badgeHtml = buildAlunnoBadgeHtml(i.alunni);
+            const tds = colsSlice.map(c => {
+              const r = mapReg.get(`${i.id}__${c.id}`);
+              if (!r) return "<td></td>";
+              if (r.voto) return `<td><strong>${r.voto}</strong></td>`;
+              if (r.annotazione_punti !== null) {
+                const isPos = r.annotazione_punti > 0;
+                const testo = c.descrizione_negativa ? c.descrizione_negativa : (isPos ? "+" : "-");
+                return `<td>${testo}</td>`;
+              }
+              return "<td></td>";
+            }).join("");
+            return `<tr><td><strong>${i.alunni.nome_cognome}</strong>${badgeHtml}</td>${tds}</tr>`;
+          }).join("");
+
+          const footerHtml = "<tr class='print-footer'><td>Dettaglio</td>" +
+            colsSlice.map(c => `<td>${c.materia || ""}</td>`).join("") +
+            "</tr>";
+
+          pagesHtml.push(`
+            <div class="print-page">
+              <div class="print-header">
+                <div class="print-title">SchoolManager — Prospetto Classe ${cl} (${annoLabel})</div>
+                <div class="print-meta">Pagina ${pageNum} di ${totalPages}</div>
+              </div>
+              <table class="print-tbl">
+                <thead>${thHtml}</thead>
+                <tbody>${trHtml}${footerHtml}</tbody>
+              </table>
+            </div>
+          `);
+        }
+      }
+
+      printArea.innerHTML = pagesHtml.join("");
+      window.print();
+    }
+
+    async function loadProspetto() {
+      const cl = document.getElementById("p-classe").value;
+      const wrap = document.getElementById("p-wrap");
+      const toolbar = document.getElementById("p-toolbar");
+      const st = document.getElementById("p-status");
+
+      if (!cl) {
+        wrap.classList.add("hidden");
+        toolbar.classList.add("hidden");
+        ultimoProspettoData = null;
+        st.innerText = "";
+        return;
+      }
+
+      st.innerText = "⏳ Caricamento prospetto " + cl + "...";
+      try {
+        const anno = await getAnnoAttivo();
+        const classeAnnoId = await getClasseAnnoId(cl);
+        const iscr = await getIscrizioniClasse(classeAnnoId);
+
+        const { data: cols, error: colErr } = await sb
+          .from("colonne_evento")
+          .select("id, data_evento, tipo, materia, argomento, verso_annotazione, descrizione_negativa, creato_il")
+          .eq("classe_anno_id", classeAnnoId)
+          .order("data_evento", { ascending: true })
+          .order("creato_il", { ascending: true });
+        if (colErr) throw new Error(colErr.message);
+
+        const colList = cols || [];
+        const colIds = colList.map(c => c.id);
+        let regs = [];
+        if (colIds.length > 0) {
+          const { data: regData, error: regErr } = await sb
+            .from("registrazioni")
+            .select("id, iscrizione_id, colonna_id, voto, annotazione_punti, griglia_json")
+            .in("colonna_id", colIds);
+          if (regErr) throw new Error(regErr.message);
+          regs = regData || [];
+        }
+
+        const mapReg = new Map();
+        for (const r of regs) {
+          mapReg.set(`${r.iscrizione_id}__${r.colonna_id}`, r);
+        }
+
+        ultimoProspettoData = { cl, annoLabel: anno.etichetta, iscr, colList, mapReg };
+        renderProspettoTable();
+        wrap.classList.remove("hidden");
+        toolbar.classList.remove("hidden");
+        st.innerText = "";
+      } catch (e) {
+        st.innerText = "❌ " + e.message;
+        wrap.classList.add("hidden");
+        toolbar.classList.add("hidden");
+        ultimoProspettoData = null;
+      }
+    }
+  </script>
+</body>
+</html>
