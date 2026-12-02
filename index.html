@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RegistroDocente</title>
+  <title>Registro Docente</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -897,7 +897,7 @@
 <body>
   <!-- SCHERMATA DI ACCESSO / BLOCCO ACCOUNT -->
   <div id="auth-gate" class="auth-gate">
-    <h1>SchoolManager</h1>
+    <h1>Registro Docente</h1>
     <p id="auth-msg">⏳ Reindirizzamento automatico ad accesso Google con account scolastico...</p>
     <div id="auth-error" class="auth-err hidden"></div>
     <button id="auth-retry-btn" type="button" class="primary-btn hidden" onclick="triggerGoogleLogin(true)">Riprova accesso con Google</button>
@@ -919,7 +919,7 @@
 
     <!-- 1. A-CLASSI (SELEZIONE MULTIPLA CON FLAG + PULSANTE TELEFONO) -->
     <div id="view-singolo" class="card narrow">
-      <h2>A-Classi</h2>
+      <h2>Registro Docente — A-Classi</h2>
 
       <label>Classe</label>
       <div id="s-classe-btns" class="class-btn-group">
@@ -964,7 +964,7 @@
 
     <!-- 2. CARICAMENTO VERIFICA (USO QUOTIDIANO) -->
     <div id="view-verifica" class="card hidden">
-      <h2>Caricamento Verifica</h2>
+      <h2>Registro Docente — Caricamento Verifica</h2>
 
       <div class="meta-grid">
         <div>
@@ -1030,7 +1030,7 @@
 
     <!-- 3. PROSPETTO IN SOLA LETTURA (SCHEDA ALUNNO AL CLIC SUL NOME) -->
     <div id="view-prospetto" class="card hidden">
-      <h2>Prospetto Classe</h2>
+      <h2>Registro Docente — Prospetto Classe</h2>
       <div style="text-align:center;"><span id="p-mode-pill" class="pill">SOLA LETTURA</span></div>
 
       <label>Seleziona classe (una alla volta)</label>
@@ -1054,7 +1054,7 @@
 
     <!-- 4. GESTIONE & MANUTENZIONE ANNO SCOLASTICO -->
     <div id="view-classi" class="card narrow hidden">
-      <h2>Gestione &amp; Anno Scolastico</h2>
+      <h2>Registro Docente — Gestione &amp; Anno Scolastico</h2>
 
       <div id="anno-info" class="info-box">⏳ Caricamento anno attivo...</div>
 
@@ -1102,7 +1102,7 @@
   <!-- MODALE SCHEDA ALUNNO (APERTA CLICCANDO SUL NOME NEL PROSPETTO) -->
   <div id="scheda-modal" class="modal-backdrop hidden">
     <div class="modal-card narrow-modal">
-      <h2 id="sm-title">Scheda Alunno</h2>
+      <h2 id="sm-title">Registro Docente — Scheda Alunno</h2>
       <div id="sm-sub" class="ind-sub" style="text-align:center;"></div>
 
       <label>Alunno della classe</label>
@@ -1192,7 +1192,7 @@
   <!-- MODALE GRIGLIA VALUTAZIONE ATTIVITÀ DI LABORATORIO (CONOSCENZE / ABILITÀ / COMPETENZE) -->
   <div id="griglia-modal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <h2 id="gm-title">Griglia Laboratorio</h2>
+      <h2 id="gm-title">Registro Docente — Griglia Laboratorio</h2>
       <div id="gm-sub" class="ind-sub" style="text-align:center;"></div>
 
       <div class="ind-box">
@@ -1302,7 +1302,7 @@
         "1.4": "Abilità insufficienti: l'uso di strumenti, macchine o software è incerto e richiede assistenza continua.",
         "3.1": "Abilità essenziali ma adeguate: esegue le operazioni pratiche in modo corretto con supporto solo occasionale.",
         "4.0": "Abilità buone e autonome: opera con sicurezza e precisione su strumenti, macchine, pannelli o CAD/relazione.",
-        "5.0": "Abilità ottime e pienamente autonome: esecuzione precisa, pulita e sicura senza bisogno di aiuti."
+        "5.0": "Abilità ottime e pienamente autonome: esecuzione accurata e autonoma senza bisogno di aiuti."
       },
       ind3: {
         "0.3": "Competenze non raggiunte: non collega teoria e pratica né verifica misure o parametri durante l'attività.",
@@ -1943,7 +1943,6 @@
       }
     }
 
-    /* Modale Scheda Alunno dentro Prospetto */
     function getSelectedModalProfilo() {
       const checked = document.querySelector('input[name="sm-profilo"]:checked');
       return checked ? checked.value : "nessuno";
@@ -2008,7 +2007,7 @@
         return;
       }
       const { cl, iscr } = ultimoProspettoData;
-      document.getElementById("sm-title").innerText = `Scheda Alunno — ${cl}`;
+      document.getElementById("sm-title").innerText = `Registro Docente — Scheda Alunno (${cl})`;
       document.getElementById("sm-sub").innerText = "Modifica dati, flag supporto o esporta il fascicolo singolo";
       document.getElementById("sm-status").innerText = "";
 
@@ -2243,7 +2242,7 @@
       printArea.innerHTML = `
         <div class="print-page student-report">
           <div class="print-header">
-            <div class="print-title">SchoolManager — Fascicolo Valutazioni Alunno (Accesso agli Atti)</div>
+            <div class="print-title">Registro Docente — Fascicolo Valutazioni Alunno (Accesso agli Atti)</div>
             <div class="print-meta">A.S. ${annoLabel} • Classe ${cl} • Materia: ${materiaLabel} • Generato il ${new Date().toLocaleDateString("it-IT")}</div>
           </div>
 
@@ -2584,7 +2583,7 @@
         }
       }
 
-      document.getElementById("gm-title").innerText = `Griglia Lab — ${nomeAlunno}`;
+      document.getElementById("gm-title").innerText = `Registro Docente — Griglia Lab (${nomeAlunno})`;
       document.getElementById("gm-sub").innerText = `Materia: ${mat} • Data verifica: ${dt || "-"}`;
 
       document.getElementById("gm-ind1").value = current.i1 || "";
@@ -3157,7 +3156,7 @@
           pagesHtml.push(`
             <div class="print-page">
               <div class="print-header">
-                <div class="print-title">SchoolManager — Prospetto Classe ${cl} (${annoLabel})</div>
+                <div class="print-title">Registro Docente — Prospetto Classe ${cl} (${annoLabel})</div>
                 <div class="print-meta">Pagina ${pageNum} di ${totalPages}</div>
               </div>
               <table class="print-tbl">
