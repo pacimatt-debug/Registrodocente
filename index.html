@@ -488,16 +488,22 @@
       cursor: pointer;
     }
     .cell-del-btn {
-      margin-left: 6px;
-      padding: 1px 5px;
+      margin-left: 4px;
+      padding: 0px 4px;
       border-radius: 5px;
       border: 1px solid rgba(255, 69, 58, 0.55);
       background: rgba(255, 69, 58, 0.18);
       color: #ff9e99;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       cursor: pointer;
       vertical-align: middle;
+    }
+    .ann-entry {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin: 0 2px;
     }
 
     .status {
@@ -619,7 +625,6 @@
       }
     }
 
-    /* Nuvola (tooltip) su Annot. periodo / note supporto / dettaglio griglia */
     .nuvola-cell {
       position: relative;
       cursor: help;
@@ -680,7 +685,6 @@
       line-height: 1.45;
     }
 
-    /* Modali */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -2132,7 +2136,7 @@
       }
       const alunnoId = document.getElementById("sm-alunno-select").value;
       const materiaFilter = document.getElementById("sm-materia-filter").value || "TUTTE";
-      const { cl, annoLabel, iscr, colList, mapReg } = ultimoProspettoData;
+      const { cl, annoLabel, iscr, colList, regsByColAndIsc } = ultimoProspettoData;
       const iscItem = iscr.find(i => String(i.alunni.id) === String(alunnoId));
       if (!iscItem) return;
 
@@ -2149,53 +2153,57 @@
         const materia = c.materia || "—";
         if (materiaFilter !== "TUTTE" && materia !== materiaFilter) continue;
 
-        const r = mapReg.get(`${iscItem.id}__${c.id}`);
-        if (!r) continue;
+        const cellRegs = regsByColAndIsc.get(`${c.id}__${iscItem.id}`) || [];
+        if (cellRegs.length === 0) continue;
 
         const dataEstesa = c.data_evento || "";
         const argomento = c.argomento || "—";
 
-        if (r.voto) {
-          const gr = findGrigliaRecord(iscItem.id, c.data_evento, c.materia, c.id, r.griglia_json);
-          const grigliaSintesi = gr && typeof gr.base === "number"
-            ? `Con. ${gr.i1 || "—"} + Ab. ${gr.i2 || "—"} + Comp. ${gr.i3 || "—"} = ${gr.base}/10`
-            : "Voto diretto / nessuna griglia salvata";
+        for (const entry of cellRegs) {
+          const r = entry.reg;
+          const colMeta = entry.col;
+          if (r.voto) {
+            const gr = findGrigliaRecord(iscItem.id, colMeta.data_evento, colMeta.materia, colMeta.id, r.griglia_json);
+            const grigliaSintesi = gr && typeof gr.base === "number"
+              ? `Con. ${gr.i1 || "—"} + Ab. ${gr.i2 || "—"} + Comp. ${gr.i3 || "—"} = ${gr.base}/10`
+              : "Voto diretto / nessuna griglia salvata";
 
-          eventiRows.push(`
-            <tr>
-              <td>${dataEstesa}</td>
-              <td>Verifica</td>
-              <td>${materia}</td>
-              <td>${argomento}</td>
-              <td><strong>${r.voto}</strong></td>
-              <td>${grigliaSintesi}</td>
-            </tr>
-          `);
+            eventiRows.push(`
+              <tr>
+                <td>${dataEstesa}</td>
+                <td>Verifica</td>
+                <td>${materia}</td>
+                <td>${argomento}</td>
+                <td><strong>${r.voto}</strong></td>
+                <td>${grigliaSintesi}</td>
+              </tr>
+            `);
 
-          if (gr && typeof gr.base === "number") {
-            griglieDettaglio.push({
-              data: dataEstesa,
-              materia,
-              argomento,
-              gr
-            });
+            if (gr && typeof gr.base === "number") {
+              griglieDettaglio.push({
+                data: dataEstesa,
+                materia,
+                argomento,
+                gr
+              });
+            }
+          } else if (r.annotazione_punti !== null) {
+            const pts = Number(r.annotazione_punti);
+            const segno = pts > 0 ? `+${pts}` : `${pts}`;
+            const motivo = colMeta.descrizione_negativa
+              ? colMeta.descrizione_negativa
+              : (pts > 0 ? "Annotazione positiva" : "Annotazione negativa");
+            eventiRows.push(`
+              <tr>
+                <td>${dataEstesa}</td>
+                <td>Annotazione</td>
+                <td>${materia}</td>
+                <td>${motivo}</td>
+                <td><strong>${segno}</strong></td>
+                <td>Incidenza sul voto di periodo</td>
+              </tr>
+            `);
           }
-        } else if (r.annotazione_punti !== null) {
-          const pts = Number(r.annotazione_punti);
-          const segno = pts > 0 ? `+${pts}` : `${pts}`;
-          const motivo = c.descrizione_negativa
-            ? c.descrizione_negativa
-            : (pts > 0 ? "Annotazione positiva" : "Annotazione negativa");
-          eventiRows.push(`
-            <tr>
-              <td>${dataEstesa}</td>
-              <td>Annotazione</td>
-              <td>${materia}</td>
-              <td>${motivo}</td>
-              <td><strong>${segno}</strong></td>
-              <td>Incidenza sul voto di periodo</td>
-            </tr>
-          `);
         }
       }
 
@@ -2474,10 +2482,11 @@
     }
 
     function showNuvolaGrigliaProspetto(el, iscId, colId, dataEvento, materia) {
-      const reg = ultimoProspettoData && ultimoProspettoData.mapReg
-        ? ultimoProspettoData.mapReg.get(`${iscId}__${colId}`)
-        : null;
-      const gr = findGrigliaRecord(iscId, dataEvento, materia, colId, reg ? reg.griglia_json : null);
+      const cellEntries = ultimoProspettoData && ultimoProspettoData.regsByColAndIsc
+        ? (ultimoProspettoData.regsByColAndIsc.get(`${colId}__${iscId}`) || [])
+        : [];
+      const firstReg = cellEntries.length > 0 ? cellEntries[0].reg : null;
+      const gr = findGrigliaRecord(iscId, dataEvento, materia, colId, firstReg ? firstReg.griglia_json : null);
       if (!gr || typeof gr.base !== "number") return;
       const box = document.getElementById("nuvola-tooltip");
       box.innerHTML = `
@@ -2964,7 +2973,8 @@
       const col = ultimoProspettoData.colList.find(c => String(c.id) === String(colId));
       if (!col) return;
 
-      activeVerificaColId = col.id;
+      const sourceCol = (col.sourceColIds && col.sourceColIds.length > 0) ? col.sourceColIds[0] : col.id;
+      activeVerificaColId = sourceCol;
       document.getElementById("v-classe").value = ultimoProspettoData.cl;
       setClasseButtonsActive("v-classe-btns", ultimoProspettoData.cl);
       if (col.data_evento) {
@@ -3019,17 +3029,24 @@
       }
     }
 
-    async function deleteColonna(colId, dataStr, dettaglioStr) {
+    async function deleteColonnaGruppo(colGroupId, dataStr, dettaglioStr) {
+      const colObj = ultimoProspettoData
+        ? ultimoProspettoData.colList.find(c => String(c.id) === String(colGroupId))
+        : null;
+      const colIdsToDelete = colObj && Array.isArray(colObj.sourceColIds) && colObj.sourceColIds.length > 0
+        ? colObj.sourceColIds
+        : [colGroupId];
+
       const label = dettaglioStr ? `${dataStr} (${dettaglioStr})` : dataStr;
       const ok = confirm(`Confermi l'eliminazione dell'intera colonna ${label} e di tutte le registrazioni collegate?`);
       if (!ok) return;
       const st = document.getElementById("p-status");
       st.innerText = "⏳ Eliminazione colonna...";
       try {
-        const { error: regErr } = await sb.from("registrazioni").delete().eq("colonna_id", colId);
+        const { error: regErr } = await sb.from("registrazioni").delete().in("colonna_id", colIdsToDelete);
         if (regErr) throw new Error(regErr.message);
 
-        const { error: colErr } = await sb.from("colonne_evento").delete().eq("id", colId);
+        const { error: colErr } = await sb.from("colonne_evento").delete().in("id", colIdsToDelete);
         if (colErr) throw new Error(colErr.message);
 
         st.innerText = `✅ Colonna ${label} eliminata.`;
@@ -3039,20 +3056,109 @@
       }
     }
 
+    function buildGroupedColumnsAndMap(rawCols, regs) {
+      const colById = new Map((rawCols || []).map(c => [String(c.id), c]));
+      const groupedCols = [];
+      const groupIndexByKey = new Map();
+
+      for (const c of (rawCols || [])) {
+        // Le annotazioni dello stesso giorno e stessa materia confluiscono nella stessa colonna
+        const groupKey = c.tipo === "annotazione"
+          ? `ann__${c.data_evento || ""}__${c.materia || ""}`
+          : `col__${c.id}`;
+
+        if (!groupIndexByKey.has(groupKey)) {
+          const item = {
+            id: c.tipo === "annotazione" ? `ann_${c.data_evento || ""}_${c.materia || ""}` : c.id,
+            sourceColIds: [c.id],
+            data_evento: c.data_evento,
+            tipo: c.tipo,
+            materia: c.materia,
+            argomento: c.argomento,
+            descrizione_negativa: c.descrizione_negativa,
+            creato_il: c.creato_il
+          };
+          groupIndexByKey.set(groupKey, groupedCols.length);
+          groupedCols.push(item);
+        } else {
+          const existing = groupedCols[groupIndexByKey.get(groupKey)];
+          existing.sourceColIds.push(c.id);
+        }
+      }
+
+      const sourceToGroupId = new Map();
+      for (const g of groupedCols) {
+        for (const srcId of g.sourceColIds) {
+          sourceToGroupId.set(String(srcId), String(g.id));
+        }
+      }
+
+      const regsByColAndIsc = new Map();
+      for (const r of (regs || [])) {
+        const srcCol = colById.get(String(r.colonna_id));
+        const grpId = sourceToGroupId.get(String(r.colonna_id));
+        if (!grpId) continue;
+        const key = `${grpId}__${r.iscrizione_id}`;
+        if (!regsByColAndIsc.has(key)) regsByColAndIsc.set(key, []);
+        regsByColAndIsc.get(key).push({ reg: r, col: srcCol || {} });
+      }
+
+      return { colList: groupedCols, regsByColAndIsc };
+    }
+
+    function renderProspettoCellHtml(iscId, col, cellEntries, safeNome, dShort) {
+      if (!cellEntries || cellEntries.length === 0) return "<td></td>";
+
+      if (col.tipo !== "annotazione") {
+        const entry = cellEntries[0];
+        const r = entry.reg;
+        const cMeta = entry.col;
+        const delCellBtn = editModeProspetto && r.id
+          ? `<button type="button" class="cell-del-btn" title="Elimina voce" onclick="deleteRegistrazione('${r.id}', '${safeNome}', '${dShort}')">×</button>`
+          : "";
+
+        if (r.voto) {
+          const gr = findGrigliaRecord(iscId, cMeta.data_evento, cMeta.materia, cMeta.id, r.griglia_json);
+          const gridChip = gr && typeof gr.base === "number"
+            ? `<span class="grid-chip" title="Griglia salvata (${gr.base}/10)" onmouseenter="showNuvolaGrigliaProspetto(this, '${iscId}', '${col.id}', '${cMeta.data_evento || ""}', '${(cMeta.materia || "").replace(/'/g, "\\'")}')" onmouseleave="hideNuvola()" onclick="openVerificaFromProspetto('${col.id}')">📋 ${gr.base}</span>`
+            : "";
+          return `<td><strong>${r.voto}</strong>${gridChip}${delCellBtn}</td>`;
+        }
+        return `<td>${delCellBtn}</td>`;
+      }
+
+      const annParts = [];
+      for (const entry of cellEntries) {
+        const r = entry.reg;
+        const cMeta = entry.col;
+        if (r.annotazione_punti === null) continue;
+        const isPos = Number(r.annotazione_punti) > 0;
+        const cls = isPos ? "color:var(--pos);" : "color:var(--neg);";
+        const testo = cMeta.descrizione_negativa ? cMeta.descrizione_negativa : (isPos ? "+" : "-");
+        const delBtn = editModeProspetto && r.id
+          ? `<button type="button" class="cell-del-btn" title="Elimina annotazione" onclick="deleteRegistrazione('${r.id}', '${safeNome}', '${dShort}')">×</button>`
+          : "";
+        annParts.push(`<span class="ann-entry"><span style="${cls}font-weight:700;">${testo}</span>${delBtn}</span>`);
+      }
+
+      if (annParts.length === 0) return "<td></td>";
+      return `<td>${annParts.join(' <span style="color:var(--muted);">·</span> ')}</td>`;
+    }
+
     function renderProspettoTable() {
       const table = document.getElementById("p-table");
       if (!ultimoProspettoData) return;
-      const { iscr, colList, mapReg } = ultimoProspettoData;
+      const { iscr, colList, regsByColAndIsc } = ultimoProspettoData;
 
       const thead = "<thead><tr><th>Alunno</th>" +
         colList.map(c => {
           const dShort = formatDataShort(c.data_evento);
-          const det = c.tipo === "verifica" ? (c.materia || "") : (c.descrizione_negativa || "");
+          const det = c.tipo === "verifica" ? (c.materia || "") : (c.materia || c.descrizione_negativa || "");
           const editBtn = c.tipo === "verifica"
             ? `<button type="button" class="col-edit-btn" title="Modifica verifica" onclick="openVerificaFromProspetto('${c.id}')">✏️</button>`
             : "";
           const delBtn = editModeProspetto
-            ? `<button type="button" class="col-del-btn" onclick="deleteColonna('${c.id}', '${dShort}', '${(det || "").replace(/'/g, "\\'")}')">🗑 Colonna</button>`
+            ? `<button type="button" class="col-del-btn" onclick="deleteColonnaGruppo('${c.id}', '${dShort}', '${(det || "").replace(/'/g, "\\'")}')">🗑 Colonna</button>`
             : "";
           return `<th>${dShort}${editBtn}${delBtn}</th>`;
         }).join("") +
@@ -3060,30 +3166,11 @@
 
       const bodyRows = iscr.map(i => {
         const badgeHtml = buildAlunnoBadgeHtml(i.alunni);
+        const dShortGlobal = "";
+        const safeNome = i.alunni.nome_cognome.replace(/'/g, "\\'");
         const cells = colList.map(c => {
-          const r = mapReg.get(`${i.id}__${c.id}`);
-          if (!r) return "<td></td>";
-
-          const dShort = formatDataShort(c.data_evento);
-          const safeNome = i.alunni.nome_cognome.replace(/'/g, "\\'");
-          const delCellBtn = editModeProspetto && r.id
-            ? `<button type="button" class="cell-del-btn" title="Elimina voce" onclick="deleteRegistrazione('${r.id}', '${safeNome}', '${dShort}')">×</button>`
-            : "";
-
-          if (r.voto) {
-            const gr = findGrigliaRecord(i.id, c.data_evento, c.materia, c.id, r.griglia_json);
-            const gridChip = gr && typeof gr.base === "number"
-              ? `<span class="grid-chip" title="Griglia salvata (${gr.base}/10)" onmouseenter="showNuvolaGrigliaProspetto(this, '${i.id}', '${c.id}', '${c.data_evento || ""}', '${(c.materia || "").replace(/'/g, "\\'")}')" onmouseleave="hideNuvola()" onclick="openVerificaFromProspetto('${c.id}')">📋 ${gr.base}</span>`
-              : "";
-            return `<td><strong>${r.voto}</strong>${gridChip}${delCellBtn}</td>`;
-          }
-          if (r.annotazione_punti !== null) {
-            const isPos = r.annotazione_punti > 0;
-            const cls = isPos ? "color:var(--pos);" : "color:var(--neg);";
-            const testo = c.descrizione_negativa ? c.descrizione_negativa : (isPos ? "+" : "-");
-            return `<td><span style="${cls}font-weight:700;">${testo}</span>${delCellBtn}</td>`;
-          }
-          return "<td></td>";
+          const cellEntries = regsByColAndIsc.get(`${c.id}__${i.id}`) || [];
+          return renderProspettoCellHtml(i.alunni.id || i.id, c, cellEntries, safeNome, formatDataShort(c.data_evento) || dShortGlobal);
         }).join("");
         return `<tr><td><strong class="alunno-name-link" title="Apri scheda alunno" onclick="openSchedaModal('${i.alunni.id}')">${i.alunni.nome_cognome}</strong>${badgeHtml}</td>${cells}</tr>`;
       }).join("");
@@ -3099,7 +3186,7 @@
         alert("Seleziona prima una classe nel Prospetto.");
         return;
       }
-      const { cl, annoLabel, iscr, colList, mapReg } = ultimoProspettoData;
+      const { cl, annoLabel, iscr, colList, regsByColAndIsc } = ultimoProspettoData;
       const printArea = document.getElementById("print-area");
 
       const colsPerPage = 10;
@@ -3136,15 +3223,20 @@
           const trHtml = rowsSlice.map(i => {
             const badgeHtml = buildAlunnoBadgeHtml(i.alunni);
             const tds = colsSlice.map(c => {
-              const r = mapReg.get(`${i.id}__${c.id}`);
-              if (!r) return "<td></td>";
-              if (r.voto) return `<td><strong>${r.voto}</strong></td>`;
-              if (r.annotazione_punti !== null) {
-                const isPos = r.annotazione_punti > 0;
-                const testo = c.descrizione_negativa ? c.descrizione_negativa : (isPos ? "+" : "-");
-                return `<td>${testo}</td>`;
+              const cellEntries = regsByColAndIsc.get(`${c.id}__${i.id}`) || [];
+              if (cellEntries.length === 0) return "<td></td>";
+              if (c.tipo !== "annotazione") {
+                const r = cellEntries[0].reg;
+                if (r.voto) return `<td><strong>${r.voto}</strong></td>`;
+                return "<td></td>";
               }
-              return "<td></td>";
+              const labels = cellEntries
+                .filter(entry => entry.reg.annotazione_punti !== null)
+                .map(entry => {
+                  const isPos = Number(entry.reg.annotazione_punti) > 0;
+                  return entry.col.descrizione_negativa ? entry.col.descrizione_negativa : (isPos ? "+" : "-");
+                });
+              return `<td>${labels.join(" · ")}</td>`;
             }).join("");
             return `<tr><td><strong>${i.alunni.nome_cognome}</strong>${badgeHtml}</td>${tds}</tr>`;
           }).join("");
@@ -3200,8 +3292,8 @@
           .order("creato_il", { ascending: true });
         if (colErr) throw new Error(colErr.message);
 
-        const colList = cols || [];
-        const colIds = colList.map(c => c.id);
+        const rawCols = cols || [];
+        const colIds = rawCols.map(c => c.id);
         let regs = [];
         if (colIds.length > 0) {
           const { data: regData, error: regErr } = await sb
@@ -3212,12 +3304,9 @@
           regs = regData || [];
         }
 
-        const mapReg = new Map();
-        for (const r of regs) {
-          mapReg.set(`${r.iscrizione_id}__${r.colonna_id}`, r);
-        }
+        const { colList, regsByColAndIsc } = buildGroupedColumnsAndMap(rawCols, regs);
 
-        ultimoProspettoData = { cl, annoLabel: anno.etichetta, iscr, colList, mapReg };
+        ultimoProspettoData = { cl, annoLabel: anno.etichetta, iscr, colList, regsByColAndIsc };
         renderProspettoTable();
         wrap.classList.remove("hidden");
         toolbar.classList.remove("hidden");
